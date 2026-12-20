@@ -27,10 +27,12 @@
 
 > [!TIP]
 > New to flashing? Grab the firmware and UsbMeter v0.0.7 above, then follow the [upgrade guide](#-upgrade-guide).
+>
+> Want to hear about new firmware? Click **Watch → Custom → Releases** at the top of this page. Every version is published as a [release](https://github.com/protechguy/fnb58-firmware/releases), and the [latest one](https://github.com/protechguy/fnb58-firmware/releases/latest) always points at the newest `.ufn`.
 
 ## 🔧 Firmware
 
-Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-12-20). Each folder also holds the full changelog in `Readme.txt`.
+Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-12-20). Each folder also holds the full changelog in `Readme.txt`, and each version is a [GitHub release](https://github.com/protechguy/fnb58-firmware/releases) with the `.ufn` attached.
 
 | Version | Released | What changed |
 |---|---|---|
@@ -196,6 +198,7 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
 ├── SHA256SUMS               checksums for every file
 ├── tools/
 │   ├── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
+│   ├── Sync-Releases.ps1    publishes a GitHub release per firmware version
 │   ├── Watch-Fnirsi.ps1     checks FNIRSI for new releases
 │   └── fnirsi-watch.json    what FNIRSI listed at the last update
 ├── FNB58-manual-v2.2.pdf
@@ -221,13 +224,17 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
    ./tools/Watch-Fnirsi.ps1 -Update
    ```
 
-4. Add the new version to the tables above and commit.
+4. Add the new version to the tables above and commit. Once it's on `main`, the Releases workflow publishes it as a GitHub release.
 
 Run `./tools/Update-Checksums.ps1 -Check` to verify without changing anything. It exits with code 1 if `SHA256SUMS` or the README list is out of date.
 
 The [Checksums workflow](.github/workflows/checksums.yml) runs that same check on every push and pull request, on both Windows PowerShell 5.1 and PowerShell 7, and also runs `sha256sum -c`. A pull request that adds files without updating the checksums fails.
 
 **Release watcher.** The [Watch FNIRSI workflow](.github/workflows/watch-fnirsi.yml) runs `tools/Watch-Fnirsi.ps1` every day. It reads FNB58 listings from FNIRSI's international download feed and its Chinese firmware list ([fnirsi.cn](https://www.fnirsi.cn/firmware.html)), which has carried releases first, and compares them with `tools/fnirsi-watch.json`. When something is new, changed or removed, it opens an issue titled *New FNIRSI FNB58 release detected* (or updates the open one). If Issues are turned off, the run fails instead, so GitHub emails a notification. It also fails if a FNIRSI site can't be read or its layout changes, so it never goes quiet without telling you.
+
+**Releases.** The [Releases workflow](.github/workflows/releases.yml) runs `tools/Sync-Releases.ps1` whenever firmware lands on `main`. It creates release `vX.YY` for any firmware folder that doesn't have one, attaches the `.ufn` and uses that version's changelog entry as the notes. The newest version is marked as latest. It won't publish a file that doesn't match `SHA256SUMS`, and on every run it checks that each published `.ufn` on GitHub still matches. Pull requests get a dry run, on Windows PowerShell 5.1 and PowerShell 7, that shows the notes it would publish. To preview it yourself, run `./tools/Sync-Releases.ps1 -DryRun`; it needs the [GitHub CLI](https://cli.github.com/).
+
+**Dependencies.** [Dependabot](.github/dependabot.yml) opens one pull request a month when the Actions used here have new versions.
 
 </details>
 
