@@ -2,6 +2,8 @@
 
 This is an unofficial archive of firmware, software, and manuals for the FNIRSI FNB58 USB Tester.
 
+This fork is actively maintained and includes every firmware version FNIRSI currently offers. It started from [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb58-archive), which hasn't been updated since July 2023.
+
 ## Firmware versions
 
 Every `.ufn` file below is byte-identical to the official FNIRSI download (checked 2026-12-20). Full changelogs are in each folder's `Readme.txt`.
