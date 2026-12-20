@@ -1,48 +1,169 @@
-# FNIRSI FNB58 USB Tester
+<div align="center">
 
-This is an unofficial archive of firmware, software, and manuals for the FNIRSI FNB58 USB Tester.
+# FNIRSI FNB58 Archive
 
-This fork is actively maintained and includes every firmware version FNIRSI currently offers. It started from [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb58-archive), which hasn't been updated since July 2023.
+**Every firmware, PC app and manual for the FNIRSI FNB58 USB tester, in one place.**
 
-## Firmware versions
+[![Latest firmware](https://img.shields.io/badge/firmware-v1.15-2ea44f?style=for-the-badge)](FNB58-firmware-v1.15)
+[![PC software](https://img.shields.io/badge/UsbMeter-v0.0.7-0969da?style=for-the-badge)](UsbMeter-software-v0.0.7.zip)
+[![Firmware versions](https://img.shields.io/badge/versions-9-8250df?style=for-the-badge)](#-firmware)
+[![Verified](https://img.shields.io/badge/verified-SHA--256-e16f24?style=for-the-badge)](#-checksums)
 
-Every `.ufn` file below is byte-identical to the official FNIRSI download (checked 2026-12-20). Full changelogs are in each folder's `Readme.txt`.
+[Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
 
-| Version | Date | Changes | SHA-256 |
+</div>
+
+---
+
+## ⬇️ Quick download
+
+| | What | Get it |
+|:---:|---|---|
+| 🔧 | **Firmware v1.15** (latest, April 2026) | [`Fnb58V1.15.ufn`](FNB58-firmware-v1.15/Fnb58V1.15.ufn) |
+| 💻 | **UsbMeter v0.0.7** (Windows flashing and logging app) | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) |
+| 📖 | **User manual v2.2** (English) | [`FNB58-manual-v2.2.pdf`](FNB58-manual-v2.2.pdf) |
+
+> [!TIP]
+> New to flashing? Grab the firmware and UsbMeter above, then follow the [upgrade guide](#-upgrade-guide).
+
+## 🔧 Firmware
+
+Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-12-20). Each folder also holds the full changelog in `Readme.txt`.
+
+| Version | Released | What changed |
+|---|---|---|
+| [**v1.15**](FNB58-firmware-v1.15) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2026‑04‑30 | English is the default language at startup |
+| [**v1.14**](FNB58-firmware-v1.14) | 2026‑04‑27 | Fixed abnormal text display |
+| [**v1.13**](FNB58-firmware-v1.13) | 2026‑04‑24 | Better e-marker reading, improved battery capacity calculation |
+| [**v1.11**](FNB58-firmware-v1.11) | 2025‑11‑24 | PD-AVS detection, VFCP/UFCS moved out of auto-detect, fixed auto-detect freeze |
+| [**v1.03**](FNB58-firmware-v1.03) | 2025‑10‑24 | UFCS and VFCP triggering and auto-detection |
+| [**v0.68**](FNB58-firmware-v0.68) | 2023‑05‑06 | Fixed temperature unit switch, curve mode unit character |
+| [**v0.67**](FNB58-firmware-v0.67) | 2022‑11‑21 | Fixed "SUMSUNG" typo |
+| [**v0.63**](FNB58-firmware-v0.63) | 2022‑10‑16 | More Xiaomi charger compatibility, power display on PD trigger |
+| [**v0.50**](FNB58-firmware-v0.50) | 2022‑09‑06 | Fixed PD/PPS restart issue |
+
+<sub>FNIRSI doesn't offer 1.00 to 1.02, 1.04 to 1.10 or 1.12 for download.</sub>
+
+## 💻 PC software
+
+**UsbMeter** is FNIRSI's Windows app for flashing firmware and logging live readings. It's portable: unzip and run, no installer.
+
+| Version | Built | Download | Notes |
 |---|---|---|---|
-| [v1.15](FNB58-firmware-v1.15) | 2026-04-30 | English is the default language at startup | `ac190daf5df1b9465c709845853aed1875b66e52eed665d9ba870fc3aa57826a` |
-| [v1.14](FNB58-firmware-v1.14) | 2026-04-27 | Fixed abnormal text display | `b7dbf6b0caeb205731d2eece7a7cd69cb7540e06f57bc81174a528dc6c54134f` |
-| [v1.13](FNB58-firmware-v1.13) | 2026-04-24 | Better e-marker reading, improved battery capacity calculation | `05d6667a169b2caa256b88a68d23a402cbe78f7b4d871b92e057db8826062a18` |
-| [v1.11](FNB58-firmware-v1.11) | 2025-11-24 | PD-AVS detection, VFCP/UFCS moved out of auto-detect, fixed auto-detect freeze | `a22a83cb7645da17bcde3f13b59fb3d5ed5186a1399161ef87a8ce582c039641` |
-| [v1.03](FNB58-firmware-v1.03) | 2025-10-24 | UFCS and VFCP triggering and auto-detection | `740259481230842bfd09d347b9b1164037331a845b7adbbd56b6ea2ca31ad24c` |
-| [v0.68](FNB58-firmware-v0.68) | 2023-05-06 | Fixed temperature unit switch, curve mode unit character | `b72c67e8a5d02b898122559db5554b6c2c86728e292de84caa3b2cd6db2a48e2` |
-| [v0.67](FNB58-firmware-v0.67) | 2022-11-21 | Fixed "SUMSUNG" typo | `c07af5b6ce0f14202391e89e21f9be0a75408bd2d00b14d76d70fc16299ed87c` |
-| [v0.63](FNB58-firmware-v0.63) | 2022-10-16 | More Xiaomi charger compatibility, power display on PD trigger | `bc9e9e9bd96c0ab4007cac02c79dac0e975c517979f985fe16dbb22eb523b30a` |
-| [v0.50](FNB58-firmware-v0.50) | 2022-09-06 | Fixed PD/PPS restart issue | `da6f56a35dcaca093a307fa5cf74a74ea959b196e6c782a35fdd37c9381bdee7` |
+| **v0.0.7** ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2025‑09‑23 | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) | FNIRSI's current release, unchanged |
+| v0.0.6 | 2022‑06‑29 | [`UsbMeter-software-v0.0.6.zip`](UsbMeter-software-v0.0.6.zip) | No longer offered by FNIRSI |
 
-To check a download on Windows: `Get-FileHash .\Fnb58V1.15.ufn`
+> [!NOTE]
+> Windows only. FNIRSI doesn't offer a macOS or Linux version.
 
-## PC software (UsbMeter, Windows only)
+## 📖 Manuals
 
-| Version | Date | File | SHA-256 |
+| Manual | Date | Pages | Download |
 |---|---|---|---|
-| v0.0.7 | 2025-09-23 | [UsbMeter-software-v0.0.7.zip](UsbMeter-software-v0.0.7.zip) | `d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7` |
-| v0.0.6 | 2022-06-29 | [UsbMeter-software-v0.0.6.zip](UsbMeter-software-v0.0.6.zip) | `97f5e46168be9a18decd80e014732d64916879cb4dd132e76273664b2da82670` |
+| **v2.2** (English) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2022‑11 | 22 | [`FNB58-manual-v2.2.pdf`](FNB58-manual-v2.2.pdf) |
+| v2 (English) | 2022‑08 | 22 | [`FNB58-manual-v2.pdf`](FNB58-manual-v2.pdf) |
 
-v0.0.7 is the zip FNIRSI publishes on its [software page](https://www.fnirsi.com/pages/software), unchanged. v0.0.6 is from the original archive; FNIRSI's site now offers only v0.0.7.
+<sub>The v2.2 here is the high-resolution original. FNIRSI's site currently serves the same text with heavily compressed images.</sub>
 
-## Quick FAQ
+## 🚀 Upgrade guide
 
-### How do I upgrade the firmware?
+```mermaid
+flowchart LR
+    A["📦 Unzip UsbMeter<br/>and run it"] --> B["⏺️ Hold the middle button<br/>and plug USB into<br/>the top PC port"]
+    B --> C["✅ System tab shows<br/>Operating mode: bootloader"]
+    C --> D["📂 Open the<br/>.ufn file"]
+    D --> E["🔄 Click upgrade<br/>and wait"]
+```
 
-1. Unzip the software somewhere on your PC. There is no installer, it acts like a portable application that you can place anywhere and just run.
-2. Run the software, and connect a Micro USB cable to the PC.
-3. Boot the FNB58 into bootloader mode: Hold down the 'middle' button (center press the back/forward toggle button) while powering the unit by plugging the Micro USB cable into the *top* port labeled PC.
-4. The software should automatically recognize the device. Click on the 'System' tab, ensure that it says 'Operating mode: bootloader'.
-5. Click on the 'open file' icon (yellow folder) and navigate to the .ufn file for the firmware you want to install.
-6. Click the 'upgrade' icon (green recycle arrows) and wait.
+1. **Unzip the software** anywhere on your PC and run `UsbMeter.exe`.
+2. **Enter bootloader mode.** Hold down the middle button (center press of the back/forward toggle) while plugging a Micro USB cable into the **top** port labeled **PC**.
+3. **Confirm the connection.** UsbMeter should detect the device. On the **System** tab, check that it says `Operating mode: bootloader`.
+4. **Load the firmware.** Click the open file icon (yellow folder) and pick the `.ufn` file.
+5. **Flash it.** Click the upgrade icon (green recycle arrows) and wait for it to finish.
 
-### How to deal with PD detection loops?
+> [!WARNING]
+> Don't unplug the tester while it's flashing. If an upgrade stalls partway, reconnect the cable, enter bootloader mode again and repeat from step 3.
 
-The best way I've found is to power the unit from the PC port (top side Micro USB) when attempting to detect PD. This lets the tester remain powered while cycling the voltage of the USB C port, which seems more reliable than having to reboot.
+## ❓ FAQ
 
+<details>
+<summary><b>How do I deal with PD detection loops?</b></summary>
+<br>
+
+Power the unit from the PC port (the top Micro USB) when detecting PD. The tester then stays powered while the USB-C port cycles its voltage, which is more reliable than rebooting.
+
+</details>
+
+<details>
+<summary><b>Which firmware should I install?</b></summary>
+<br>
+
+The latest, v1.15, unless you have a specific reason not to. Older versions are kept here so you can roll back if a newer release causes problems with your setup.
+
+</details>
+
+<details>
+<summary><b>How do I check a download isn't corrupted?</b></summary>
+<br>
+
+Compare its SHA-256 against the [checksums](#-checksums) below. In PowerShell:
+
+```powershell
+Get-FileHash .\Fnb58V1.15.ufn
+```
+
+On Linux or macOS:
+
+```sh
+sha256sum Fnb58V1.15.ufn
+```
+
+</details>
+
+## 🔐 Checksums
+
+<details>
+<summary><b>SHA-256 for every firmware and software file</b></summary>
+
+```text
+ac190daf5df1b9465c709845853aed1875b66e52eed665d9ba870fc3aa57826a  FNB58-firmware-v1.15/Fnb58V1.15.ufn
+b7dbf6b0caeb205731d2eece7a7cd69cb7540e06f57bc81174a528dc6c54134f  FNB58-firmware-v1.14/Fnb58V1.14.ufn
+05d6667a169b2caa256b88a68d23a402cbe78f7b4d871b92e057db8826062a18  FNB58-firmware-v1.13/Fnb58V1.13.ufn
+a22a83cb7645da17bcde3f13b59fb3d5ed5186a1399161ef87a8ce582c039641  FNB58-firmware-v1.11/Fnb58V1.11.ufn
+740259481230842bfd09d347b9b1164037331a845b7adbbd56b6ea2ca31ad24c  FNB58-firmware-v1.03/Fnb58V1.03.ufn
+b72c67e8a5d02b898122559db5554b6c2c86728e292de84caa3b2cd6db2a48e2  FNB58-firmware-v0.68/Fnb58V0.68.ufn
+c07af5b6ce0f14202391e89e21f9be0a75408bd2d00b14d76d70fc16299ed87c  FNB58-firmware-v0.67/Fnb58V0.67.ufn
+bc9e9e9bd96c0ab4007cac02c79dac0e975c517979f985fe16dbb22eb523b30a  FNB58-firmware-v0.63/Fnb58V0.63.ufn
+da6f56a35dcaca093a307fa5cf74a74ea959b196e6c782a35fdd37c9381bdee7  FNB58-firmware-v0.50/Fnb58V0.50.ufn
+d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7  UsbMeter-software-v0.0.7.zip
+97f5e46168be9a18decd80e014732d64916879cb4dd132e76273664b2da82670  UsbMeter-software-v0.0.6.zip
+```
+
+Save this as `SHA256SUMS` and run `sha256sum -c SHA256SUMS` from the repo root to check everything at once.
+
+</details>
+
+## 📁 About this archive
+
+This is an unofficial, community-maintained archive. It isn't affiliated with FNIRSI. Files come straight from FNIRSI's official downloads and are committed unchanged.
+
+It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb58-archive), which hasn't been updated since July 2023. This fork is actively maintained and tracks every release FNIRSI publishes.
+
+<details>
+<summary><b>Repository layout</b></summary>
+
+```text
+.
+├── FNB58-firmware-vX.YY/
+│   ├── Fnb58VX.YY.ufn       firmware image
+│   └── Readme.txt           changelog
+├── UsbMeter-software-vX.Y.Z.zip
+├── FNB58-manual-v2.2.pdf
+└── FNB58-manual-v2.pdf
+```
+
+</details>
+
+<div align="center">
+<sub>Spotted a newer FNIRSI release? Open a pull request.</sub>
+</div>
