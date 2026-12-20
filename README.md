@@ -58,11 +58,11 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 
 | Version | Built | Download | Notes |
 |---|---|---|---|
-| **v1.0.2** ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2026‑12‑07 | [`UsbMeter-software-v1.0.2.zip`](UsbMeter-software-v1.0.2.zip) | New app for FNB48S, FNB58 and FNB-C2. Installer (`FnirsiUsbMeter_V1.0.2_x64.exe`). Only on [fnirsi.cn](https://www.fnirsi.cn/firmware.html) so far ² |
-| **v0.0.7** | 2025‑09‑23 | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) | Portable. FNIRSI's current release on fnirsi.com |
-| v0.0.6 | 2022‑06‑29 | [`UsbMeter-software-v0.0.6.zip`](UsbMeter-software-v0.0.6.zip) | No longer offered by FNIRSI |
+| **v1.0.2** ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2026‑12‑07 | [zip](UsbMeter-software-v1.0.2.zip) | New app for FNB48S, FNB58 and FNB-C2. 64-bit installer ² |
+| **v0.0.7** | 2025‑09‑23 | [zip](UsbMeter-software-v0.0.7.zip) | Portable. FNIRSI's current release on fnirsi.com |
+| v0.0.6 | 2022‑06‑29 | [zip](UsbMeter-software-v0.0.6.zip) | Portable. No longer offered by FNIRSI |
 
-<sub>² FNIRSI's changelog calls v1.0.2 the first official release of the new PC software. The zip is unchanged, including its Chinese changelog. It hasn't been tested here; the upgrade guide below still uses v0.0.7.</sub>
+<sub>² Only on FNIRSI's Chinese site, [fnirsi.cn](https://www.fnirsi.cn/firmware.html), so far. The zip is unchanged: it holds `FnirsiUsbMeter_V1.0.2_x64.exe` and a Chinese changelog calling this the first official release of the new PC software. It hasn't been tested here, so the upgrade guide below still uses v0.0.7.</sub>
 
 > [!NOTE]
 > Windows only. FNIRSI doesn't offer a macOS or Linux version.
