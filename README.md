@@ -32,15 +32,15 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 
 | Version | Released | What changed |
 |---|---|---|
-| [**v1.15**](FNB58-firmware-v1.15) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2026-04-30 | English is the default language at startup |
-| [**v1.14**](FNB58-firmware-v1.14) | 2026-04-27 | Fixed abnormal text display |
-| [**v1.13**](FNB58-firmware-v1.13) | 2026-04-24 | Better e-marker reading, improved battery capacity calculation |
-| [**v1.11**](FNB58-firmware-v1.11) | 2025-11-24 | PD-AVS detection, VFCP/UFCS moved out of auto-detect, fixed auto-detect freeze |
-| [**v1.03**](FNB58-firmware-v1.03) | 2025-10-24 | UFCS and VFCP triggering and auto-detection |
-| [**v0.68**](FNB58-firmware-v0.68) | 2023-05-06 | Fixed temperature unit switch, curve mode unit character |
-| [**v0.67**](FNB58-firmware-v0.67) | 2022-11-21 | Fixed "SUMSUNG" typo |
-| [**v0.63**](FNB58-firmware-v0.63) | 2022-10-16 | More Xiaomi charger compatibility, power display on PD trigger |
-| [**v0.50**](FNB58-firmware-v0.50) | 2022-09-06 | Fixed PD/PPS restart issue |
+| [**v1.15**](FNB58-firmware-v1.15) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2026‑04‑30 | English is the default language at startup |
+| [**v1.14**](FNB58-firmware-v1.14) | 2026‑04‑27 | Fixed abnormal text display |
+| [**v1.13**](FNB58-firmware-v1.13) | 2026‑04‑24 | Better e-marker reading, improved battery capacity calculation |
+| [**v1.11**](FNB58-firmware-v1.11) | 2025‑11‑24 | PD-AVS detection, VFCP/UFCS moved out of auto-detect, fixed auto-detect freeze |
+| [**v1.03**](FNB58-firmware-v1.03) | 2025‑10‑24 | UFCS and VFCP triggering and auto-detection |
+| [**v0.68**](FNB58-firmware-v0.68) | 2023‑05‑06 | Fixed temperature unit switch, curve mode unit character |
+| [**v0.67**](FNB58-firmware-v0.67) | 2022‑11‑21 | Fixed "SUMSUNG" typo |
+| [**v0.63**](FNB58-firmware-v0.63) | 2022‑10‑16 | More Xiaomi charger compatibility, power display on PD trigger |
+| [**v0.50**](FNB58-firmware-v0.50) | 2022‑09‑06 | Fixed PD/PPS restart issue |
 
 <sub>FNIRSI doesn't offer 1.00 to 1.02, 1.04 to 1.10 or 1.12 for download.</sub>
 
@@ -50,8 +50,8 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 
 | Version | Built | Download | Notes |
 |---|---|---|---|
-| **v0.0.7** ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2025-09-23 | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) | FNIRSI's current release, unchanged |
-| v0.0.6 | 2022-06-29 | [`UsbMeter-software-v0.0.6.zip`](UsbMeter-software-v0.0.6.zip) | No longer offered by FNIRSI |
+| **v0.0.7** ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2025‑09‑23 | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) | FNIRSI's current release, unchanged |
+| v0.0.6 | 2022‑06‑29 | [`UsbMeter-software-v0.0.6.zip`](UsbMeter-software-v0.0.6.zip) | No longer offered by FNIRSI |
 
 > [!NOTE]
 > Windows only. FNIRSI doesn't offer a macOS or Linux version.
@@ -60,8 +60,8 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 
 | Manual | Date | Pages | Download |
 |---|---|---|---|
-| **v2.2** (English) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2022-11 | 22 | [`FNB58-manual-v2.2.pdf`](FNB58-manual-v2.2.pdf) |
-| v2 (English) | 2022-08 | 22 | [`FNB58-manual-v2.pdf`](FNB58-manual-v2.pdf) |
+| **v2.2** (English) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2022‑11 | 22 | [`FNB58-manual-v2.2.pdf`](FNB58-manual-v2.2.pdf) |
+| v2 (English) | 2022‑08 | 22 | [`FNB58-manual-v2.pdf`](FNB58-manual-v2.pdf) |
 
 <sub>The v2.2 here is the high-resolution original. FNIRSI's site currently serves the same text with heavily compressed images.</sub>
 
