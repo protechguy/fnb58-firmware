@@ -8,6 +8,7 @@
 [![PC software](https://img.shields.io/badge/UsbMeter-v0.0.7-0969da?style=for-the-badge)](UsbMeter-software-v0.0.7.zip)
 [![Firmware versions](https://img.shields.io/badge/versions-9-8250df?style=for-the-badge)](#-firmware)
 [![Verified](https://img.shields.io/badge/verified-SHA--256-e16f24?style=for-the-badge)](#-checksums)
+[![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/fnb58-firmware/checksums.yml?branch=main&label=checksums&style=for-the-badge)](https://github.com/protechguy/fnb58-firmware/actions/workflows/checksums.yml)
 
 [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
 
@@ -203,6 +204,8 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
 3. Add the new version to the tables above and commit.
 
 Run `./tools/Update-Checksums.ps1 -Check` to verify without changing anything. It exits with code 1 if `SHA256SUMS` or the README list is out of date.
+
+The [Checksums workflow](.github/workflows/checksums.yml) runs that same check on every push and pull request, on both Windows PowerShell 5.1 and PowerShell 7, and also runs `sha256sum -c`. A pull request that adds files without updating the checksums fails.
 
 </details>
 
