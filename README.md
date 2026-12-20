@@ -4,9 +4,9 @@
 
 **Every firmware, PC app and manual for the FNIRSI FNB58 USB tester, in one place.**
 
-[![Latest firmware](https://img.shields.io/badge/firmware-v1.15-2ea44f?style=for-the-badge)](FNB58-firmware-v1.15)
+[![Latest firmware](https://img.shields.io/badge/firmware-v1.20-2ea44f?style=for-the-badge)](FNB58-firmware-v1.20)
 [![PC software](https://img.shields.io/badge/UsbMeter-v0.0.7-0969da?style=for-the-badge)](UsbMeter-software-v0.0.7.zip)
-[![Firmware versions](https://img.shields.io/badge/versions-9-8250df?style=for-the-badge)](#-firmware)
+[![Firmware versions](https://img.shields.io/badge/versions-10-8250df?style=for-the-badge)](#-firmware)
 [![Verified](https://img.shields.io/badge/verified-SHA--256-e16f24?style=for-the-badge)](#-checksums)
 [![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/fnb58-firmware/checksums.yml?branch=main&label=checksums&style=for-the-badge)](https://github.com/protechguy/fnb58-firmware/actions/workflows/checksums.yml)
 
@@ -20,7 +20,7 @@
 
 | | What | Get it |
 |:---:|---|---|
-| 🔧 | **Firmware v1.15** (latest, April 2026) | [`Fnb58V1.15.ufn`](FNB58-firmware-v1.15/Fnb58V1.15.ufn) |
+| 🔧 | **Firmware v1.20** (latest, December 2026) | [`Fnb58V1.20.ufn`](FNB58-firmware-v1.20/Fnb58V1.20.ufn) |
 | 💻 | **UsbMeter v0.0.7** (Windows flashing and logging app) | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) |
 | 📖 | **User manual v2.2** (English) | [`FNB58-manual-v2.2.pdf`](FNB58-manual-v2.2.pdf) |
 
@@ -33,7 +33,8 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 
 | Version | Released | What changed |
 |---|---|---|
-| [**v1.15**](FNB58-firmware-v1.15) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2026‑04‑30 | English is the default language at startup |
+| [**v1.20**](FNB58-firmware-v1.20) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2026‑12‑04 | PD3.2 support, VOOC detection fixes, QC2/QC3 trigger fix, UFCS/VFCP and QC4/5 on the auto-detect screen, PC software link protocol ¹ |
+| [**v1.15**](FNB58-firmware-v1.15) | 2026‑04‑30 | English is the default language at startup |
 | [**v1.14**](FNB58-firmware-v1.14) | 2026‑04‑27 | Fixed abnormal text display |
 | [**v1.13**](FNB58-firmware-v1.13) | 2026‑04‑24 | Better e-marker reading, improved battery capacity calculation |
 | [**v1.11**](FNB58-firmware-v1.11) | 2025‑11‑24 | PD-AVS detection, VFCP/UFCS moved out of auto-detect, fixed auto-detect freeze |
@@ -43,7 +44,12 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 | [**v0.63**](FNB58-firmware-v0.63) | 2022‑10‑16 | More Xiaomi charger compatibility, power display on PD trigger |
 | [**v0.50**](FNB58-firmware-v0.50) | 2022‑09‑06 | Fixed PD/PPS restart issue |
 
-<sub>FNIRSI doesn't offer 1.00 to 1.02, 1.04 to 1.10 or 1.12 for download.</sub>
+<sub>¹ v1.20 is so far only published on FNIRSI's Chinese site, [fnirsi.cn](https://www.fnirsi.cn/firmware.html). Its `Readme.txt` is an English translation of the original `更新日志.txt`, which is kept alongside it.</sub>
+
+<sub>FNIRSI doesn't offer 1.00 to 1.02, 1.04 to 1.10, 1.12 or 1.16 to 1.19 for download.</sub>
+
+> [!CAUTION]
+> Avoid v1.17 if you come across it elsewhere. FNIRSI's v1.18 notes say it fixed a green screen on some devices after flashing v1.17, and FNIRSI no longer distributes either version.
 
 ## 💻 PC software
 
@@ -99,7 +105,7 @@ Power the unit from the PC port (the top Micro USB) when detecting PD. The teste
 <summary><b>Which firmware should I install?</b></summary>
 <br>
 
-The latest, v1.15, unless you have a specific reason not to. Older versions are kept here so you can roll back if a newer release causes problems with your setup.
+The latest, v1.20, unless you have a specific reason not to. Older versions are kept here so you can roll back if a newer release causes problems with your setup.
 
 </details>
 
@@ -110,13 +116,13 @@ The latest, v1.15, unless you have a specific reason not to. Older versions are 
 Compare its SHA-256 against the [checksums](#-checksums) below. In PowerShell:
 
 ```powershell
-Get-FileHash .\Fnb58V1.15.ufn
+Get-FileHash .\Fnb58V1.20.ufn
 ```
 
 On Linux or macOS:
 
 ```sh
-sha256sum Fnb58V1.15.ufn
+sha256sum Fnb58V1.20.ufn
 ```
 
 </details>
@@ -148,6 +154,7 @@ shasum -a 256 -c SHA256SUMS
 
 <!-- sha256sums:start -->
 ```text
+d03b12597c7cf2640979cbe60889db20a6af9d8e563e1b28362b7a32f1042466  FNB58-firmware-v1.20/Fnb58V1.20.ufn
 ac190daf5df1b9465c709845853aed1875b66e52eed665d9ba870fc3aa57826a  FNB58-firmware-v1.15/Fnb58V1.15.ufn
 b7dbf6b0caeb205731d2eece7a7cd69cb7540e06f57bc81174a528dc6c54134f  FNB58-firmware-v1.14/Fnb58V1.14.ufn
 05d6667a169b2caa256b88a68d23a402cbe78f7b4d871b92e057db8826062a18  FNB58-firmware-v1.13/Fnb58V1.13.ufn
