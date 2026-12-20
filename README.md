@@ -5,7 +5,7 @@
 **Every firmware, PC app and manual for the FNIRSI FNB58 USB tester, in one place.**
 
 [![Latest firmware](https://img.shields.io/badge/firmware-v1.20-2ea44f?style=for-the-badge)](FNB58-firmware-v1.20)
-[![PC software](https://img.shields.io/badge/UsbMeter-v0.0.7-0969da?style=for-the-badge)](UsbMeter-software-v0.0.7.zip)
+[![PC software](https://img.shields.io/badge/UsbMeter-v1.0.2-0969da?style=for-the-badge)](UsbMeter-software-v1.0.2.zip)
 [![Firmware versions](https://img.shields.io/badge/versions-10-8250df?style=for-the-badge)](#-firmware)
 [![Verified](https://img.shields.io/badge/verified-SHA--256-e16f24?style=for-the-badge)](#-checksums)
 [![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/fnb58-firmware/checksums.yml?branch=main&label=checksums&style=for-the-badge)](https://github.com/protechguy/fnb58-firmware/actions/workflows/checksums.yml)
@@ -21,11 +21,12 @@
 | | What | Get it |
 |:---:|---|---|
 | 🔧 | **Firmware v1.20** (latest, December 2026) | [`Fnb58V1.20.ufn`](FNB58-firmware-v1.20/Fnb58V1.20.ufn) |
-| 💻 | **UsbMeter v0.0.7** (Windows flashing and logging app) | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) |
+| 💻 | **UsbMeter v0.0.7** (Windows flashing app, used in the upgrade guide) | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) |
+| 🆕 | **UsbMeter v1.0.2** (FNIRSI's new Windows PC app, December 2026) | [`UsbMeter-software-v1.0.2.zip`](UsbMeter-software-v1.0.2.zip) |
 | 📖 | **User manual v2.2** (English) | [`FNB58-manual-v2.2.pdf`](FNB58-manual-v2.2.pdf) |
 
 > [!TIP]
-> New to flashing? Grab the firmware and UsbMeter above, then follow the [upgrade guide](#-upgrade-guide).
+> New to flashing? Grab the firmware and UsbMeter v0.0.7 above, then follow the [upgrade guide](#-upgrade-guide).
 
 ## 🔧 Firmware
 
@@ -53,12 +54,15 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 
 ## 💻 PC software
 
-**UsbMeter** is FNIRSI's Windows app for flashing firmware and logging live readings. It's portable: unzip and run, no installer.
+**UsbMeter** is FNIRSI's Windows app for flashing firmware and logging live readings. Up to v0.0.7 it's portable: unzip and run, no installer. v1.0.2 is a new app that comes as a 64-bit installer.
 
 | Version | Built | Download | Notes |
 |---|---|---|---|
-| **v0.0.7** ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2025‑09‑23 | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) | FNIRSI's current release, unchanged |
+| **v1.0.2** ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2026‑12‑07 | [`UsbMeter-software-v1.0.2.zip`](UsbMeter-software-v1.0.2.zip) | New app for FNB48S, FNB58 and FNB-C2. Installer (`FnirsiUsbMeter_V1.0.2_x64.exe`). Only on [fnirsi.cn](https://www.fnirsi.cn/firmware.html) so far ² |
+| **v0.0.7** | 2025‑09‑23 | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) | Portable. FNIRSI's current release on fnirsi.com |
 | v0.0.6 | 2022‑06‑29 | [`UsbMeter-software-v0.0.6.zip`](UsbMeter-software-v0.0.6.zip) | No longer offered by FNIRSI |
+
+<sub>² FNIRSI's changelog calls v1.0.2 the first official release of the new PC software. The zip is unchanged, including its Chinese changelog. It hasn't been tested here; the upgrade guide below still uses v0.0.7.</sub>
 
 > [!NOTE]
 > Windows only. FNIRSI doesn't offer a macOS or Linux version.
@@ -82,7 +86,7 @@ flowchart LR
     D --> E["🔄 Click upgrade<br/>and wait"]
 ```
 
-1. **Unzip the software** anywhere on your PC and run `UsbMeter.exe`.
+1. **Unzip UsbMeter v0.0.7** anywhere on your PC and run `UsbMeter.exe`.
 2. **Enter bootloader mode.** Hold down the middle button (center press of the back/forward toggle) while plugging a Micro USB cable into the **top** port labeled **PC**.
 3. **Confirm the connection.** UsbMeter should detect the device. On the **System** tab, check that it says `Operating mode: bootloader`.
 4. **Load the firmware.** Click the open file icon (yellow folder) and pick the `.ufn` file.
@@ -164,6 +168,7 @@ b72c67e8a5d02b898122559db5554b6c2c86728e292de84caa3b2cd6db2a48e2  FNB58-firmware
 c07af5b6ce0f14202391e89e21f9be0a75408bd2d00b14d76d70fc16299ed87c  FNB58-firmware-v0.67/Fnb58V0.67.ufn
 bc9e9e9bd96c0ab4007cac02c79dac0e975c517979f985fe16dbb22eb523b30a  FNB58-firmware-v0.63/Fnb58V0.63.ufn
 da6f56a35dcaca093a307fa5cf74a74ea959b196e6c782a35fdd37c9381bdee7  FNB58-firmware-v0.50/Fnb58V0.50.ufn
+1fecee260b004a1c3210d0ceb4974bbd0827f70034958fe670772672888c8d1b  UsbMeter-software-v1.0.2.zip
 d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7  UsbMeter-software-v0.0.7.zip
 97f5e46168be9a18decd80e014732d64916879cb4dd132e76273664b2da82670  UsbMeter-software-v0.0.6.zip
 8b621cade5a43c909052e87f2509fc9e3f2ec9c5d99be77393f365d95419e487  FNB58-manual-v2.2.pdf
