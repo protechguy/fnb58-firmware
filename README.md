@@ -195,7 +195,9 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
 ├── UsbMeter-software-vX.Y.Z.zip
 ├── SHA256SUMS               checksums for every file
 ├── tools/
-│   └── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
+│   ├── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
+│   ├── Watch-Fnirsi.ps1     checks FNIRSI for new releases
+│   └── fnirsi-watch.json    what FNIRSI listed at the last update
 ├── FNB58-manual-v2.2.pdf
 └── FNB58-manual-v2.pdf
 ```
@@ -213,11 +215,19 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
    ./tools/Update-Checksums.ps1
    ```
 
-3. Add the new version to the tables above and commit.
+3. Accept the new FNIRSI listings so the release watcher stops flagging them:
+
+   ```powershell
+   ./tools/Watch-Fnirsi.ps1 -Update
+   ```
+
+4. Add the new version to the tables above and commit.
 
 Run `./tools/Update-Checksums.ps1 -Check` to verify without changing anything. It exits with code 1 if `SHA256SUMS` or the README list is out of date.
 
 The [Checksums workflow](.github/workflows/checksums.yml) runs that same check on every push and pull request, on both Windows PowerShell 5.1 and PowerShell 7, and also runs `sha256sum -c`. A pull request that adds files without updating the checksums fails.
+
+**Release watcher.** The [Watch FNIRSI workflow](.github/workflows/watch-fnirsi.yml) runs `tools/Watch-Fnirsi.ps1` every day. It reads FNB58 listings from FNIRSI's international download feed and its Chinese firmware list ([fnirsi.cn](https://www.fnirsi.cn/firmware.html)), which has carried releases first, and compares them with `tools/fnirsi-watch.json`. When something is new, changed or removed, it opens an issue titled *New FNIRSI FNB58 release detected* (or updates the open one). If Issues are turned off, the run fails instead, so GitHub emails a notification. It also fails if a FNIRSI site can't be read or its layout changes, so it never goes quiet without telling you.
 
 </details>
 

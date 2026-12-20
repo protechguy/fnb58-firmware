@@ -1,0 +1,74 @@
+name: Watch FNIRSI
+
+# Checks FNIRSI's international and Chinese sites once a day for FNB58
+# firmware, software or manuals that tools/fnirsi-watch.json doesn't know.
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/Watch-Fnirsi.ps1
+      - tools/fnirsi-watch.json
+      - .github/workflows/watch-fnirsi.yml
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: watch-fnirsi
+
+jobs:
+  watch:
+    name: Check FNIRSI for new FNB58 downloads
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare FNIRSI's listings with the snapshot
+        id: watch
+        shell: pwsh
+        run: |
+          ./tools/Watch-Fnirsi.ps1 -ReportPath report.md
+          $code = $LASTEXITCODE
+          if (Test-Path report.md) { Get-Content report.md -Raw | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY }
+          "code=$code" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+          if ($code -eq 1) { Write-Output "::error::The watcher couldn't read a FNIRSI source. See the job summary."; exit 1 }
+          exit 0
+
+      - name: Open or update the release issue
+        if: steps.watch.outputs.code == '10' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="New FNIRSI FNB58 release detected"
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_issues)" != "true" ]; then
+            echo "::error::FNIRSI lists new FNB58 downloads (see the job summary). Issues are off in this repo, so the run fails to send a notification instead."
+            exit 1
+          fi
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" \
+                  --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --repo "$GITHUB_REPOSITORY" --body-file report.md
+            echo "Updated issue #$num with the latest report."
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file report.md
+          fi
+
+      - name: Fail the pull request if the snapshot is stale
+        if: steps.watch.outputs.code == '10' && github.event_name == 'pull_request'
+        run: |
+          echo "::error::tools/fnirsi-watch.json doesn't match what FNIRSI lists now. See the job summary, then run ./tools/Watch-Fnirsi.ps1 -Update."
+          exit 1
+
+  windows-compat:
+    name: Windows PowerShell 5.1 compatibility
+    if: github.event_name == 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the watcher
+        shell: powershell
+        run: ./tools/Watch-Fnirsi.ps1

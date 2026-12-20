@@ -1,0 +1,107 @@
+[
+  {
+    "Source": "fnirsi.cn",
+    "Kind": "firmware list",
+    "Name": "USB测试仪上位机",
+    "Version": "1.0",
+    "Url": "https://www.fnirsi.cn/uploads/file1/20261215/6ae2a7515c884a90888131ee203e4a171797306003662.zip"
+  },
+  {
+    "Source": "fnirsi.cn",
+    "Kind": "firmware list",
+    "Name": "FNB58升级固件",
+    "Version": "1.20",
+    "Url": "https://www.fnirsi.cn/uploads/file1/20261215/9cba2f5dda15125e779a4483ceebbf1d1797305832766.zip"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "firmwares",
+    "Name": "FNB58 Firmware V0.50.zip",
+    "Version": "0.50",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58_V0.50.zip"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "firmwares",
+    "Name": "FNB58 Firmware V0.63.zip",
+    "Version": "0.63",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58_V0.63.zip"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "firmwares",
+    "Name": "FNB58 Firmware V0.67.rar",
+    "Version": "0.67",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58_V0.67.rar"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "firmwares",
+    "Name": "FNB58 Firmware V0.68.zip",
+    "Version": "0.68",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58_V0.68.zip"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "firmwares",
+    "Name": "FNB58 Firmware V1.03.zip",
+    "Version": "1.03",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58_V1.03.zip"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "firmwares",
+    "Name": "FNB58 Firmware V1.11.zip",
+    "Version": "1.11",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58_V1.11.zip"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "firmwares",
+    "Name": "FNB58 Firmware V1.13.zip",
+    "Version": "1.13",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58_V1.13.zip"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "firmwares",
+    "Name": "FNB58 Firmware V1.14.zip",
+    "Version": "1.14",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58_V1.14.zip"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "firmwares",
+    "Name": "FNB58 Firmware V1.15.zip",
+    "Version": "1.15",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58_V1.15.zip"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "manuals",
+    "Name": "FNB58 Manual (RU).pdf",
+    "Version": "",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FN58_User_Manual_rus.pdf"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "manuals",
+    "Name": "FNB58 Manual (JP).pdf",
+    "Version": "",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58_Manual-Japanese.pdf"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "manuals",
+    "Name": "FNB58 Manual (EN).pdf",
+    "Version": "",
+    "Url": "https://cdn.shopify.com/s/files/1/0694/8310/2426/files/FNB58-_Manual.pdf"
+  },
+  {
+    "Source": "fnirsi.com",
+    "Kind": "updateTool",
+    "Name": "UsbMeter Software.zip",
+    "Version": "",
+    "Url": "https://drive.google.com/file/d/1chruZRAY4vDUBlaVWP2WfCTC4F2iocrL/view"
+  }
+]
