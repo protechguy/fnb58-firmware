@@ -49,7 +49,7 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 <sub>FNIRSI doesn't offer 1.00 to 1.02, 1.04 to 1.10, 1.12 or 1.16 to 1.19 for download.</sub>
 
 > [!CAUTION]
-> Avoid v1.17 if you come across it elsewhere. FNIRSI's v1.18 notes say it fixed a green screen on some devices after flashing v1.17, and FNIRSI no longer distributes either version.
+> Avoid v1.17 if you come across it elsewhere. FNIRSI's v1.18 notes say it fixed a green screen on some devices after flashing v1.17, and neither version is available from FNIRSI.
 
 ## 💻 PC software
 
