@@ -49,6 +49,12 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $Model = 'FNB58'
 $UserAgent = 'Mozilla/5.0 (compatible; fnb58-archive-watcher)'
+# Keep this file ASCII: Windows PowerShell 5.1 reads BOM-less UTF-8 as ANSI.
+# Chinese page text is matched with regex \u escapes instead.
+$CnDownloadButton = '\u70b9\u51fb\u4e0b\u8f7d'   # "click to download"
+$CnVersionLabel = '^\u7248\u672c'                 # "version"
+$IconWarning = [char]::ConvertFromUtf32(0x26A0) + [char]0xFE0F
+$IconNew = [char]::ConvertFromUtf32(0x1F195)
 
 function Get-Url([string]$Url) {
     # Returns the body as UTF-8 text, or $null on a 404. Retries other failures,
@@ -148,12 +154,12 @@ function Get-ChinaListings {
 
             # Only the header matters: title, models, date, version. Stop at the
             # download button so changelog text can't cause false matches.
-            $lines = ConvertTo-PlainText (($block -split '点击下载')[0])
+            $lines = ConvertTo-PlainText (($block -split $CnDownloadButton)[0])
             if ($lines.Count -eq 0) { continue }
             $header = $lines -join ' '
             if ($header -notmatch [regex]::Escape($Model)) { continue }
 
-            $versionLine = $lines | Where-Object { $_ -match '^版本' } | Select-Object -First 1
+            $versionLine = $lines | Where-Object { $_ -match $CnVersionLabel } | Select-Object -First 1
             $out += [pscustomobject]@{
                 Source  = 'fnirsi.cn'
                 Kind    = 'firmware list'
@@ -186,7 +192,7 @@ foreach ($source in 'Get-GlobalListings', 'Get-ChinaListings') {
 }
 
 if ($errors.Count -gt 0) {
-    $report = "## ⚠️ FNIRSI watcher couldn't read a source`n`n" + (($errors | ForEach-Object { "- $_" }) -join "`n") +
+    $report = "## $IconWarning FNIRSI watcher couldn't read a source`n`n" + (($errors | ForEach-Object { "- $_" }) -join "`n") +
         "`n`nThe watcher can't see new releases until this is fixed. Check whether the site is down or its layout changed.`n"
     Write-Output $report
     if ($ReportPath) { [System.IO.File]::WriteAllText($ReportPath, $report, (New-Object System.Text.UTF8Encoding($false))) }
@@ -226,7 +232,7 @@ if (($added.Count + $removed.Count + $changed.Count) -eq 0) {
 }
 
 $sb = New-Object System.Text.StringBuilder
-[void]$sb.AppendLine("## 🆕 FNIRSI $Model listings changed")
+[void]$sb.AppendLine("## $IconNew FNIRSI $Model listings changed")
 [void]$sb.AppendLine()
 if ($added.Count) {
     [void]$sb.AppendLine('### New')
