@@ -145,6 +145,7 @@ shasum -a 256 -c SHA256SUMS
 <details>
 <summary><b>Show all checksums</b></summary>
 
+<!-- sha256sums:start -->
 ```text
 ac190daf5df1b9465c709845853aed1875b66e52eed665d9ba870fc3aa57826a  FNB58-firmware-v1.15/Fnb58V1.15.ufn
 b7dbf6b0caeb205731d2eece7a7cd69cb7540e06f57bc81174a528dc6c54134f  FNB58-firmware-v1.14/Fnb58V1.14.ufn
@@ -160,6 +161,7 @@ d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7  UsbMeter-softw
 8b621cade5a43c909052e87f2509fc9e3f2ec9c5d99be77393f365d95419e487  FNB58-manual-v2.2.pdf
 07d438d6abb1c2935b4a10153d1ea01eff873386d2368983d9294e84bcb3a689  FNB58-manual-v2.pdf
 ```
+<!-- sha256sums:end -->
 
 </details>
 
@@ -179,9 +181,28 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
 │   └── Readme.txt           changelog
 ├── UsbMeter-software-vX.Y.Z.zip
 ├── SHA256SUMS               checksums for every file
+├── tools/
+│   └── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
 ├── FNB58-manual-v2.2.pdf
 └── FNB58-manual-v2.pdf
 ```
+
+</details>
+
+<details>
+<summary><b>Adding a new release</b></summary>
+<br>
+
+1. Add the files using the same naming: `FNB58-firmware-vX.YY/`, `UsbMeter-software-vX.Y.Z.zip` or `FNB58-manual-vX.pdf`.
+2. Run the checksum script from the repo root. It works in Windows PowerShell 5.1 and PowerShell 7 on any OS.
+
+   ```powershell
+   ./tools/Update-Checksums.ps1
+   ```
+
+3. Add the new version to the tables above and commit.
+
+Run `./tools/Update-Checksums.ps1 -Check` to verify without changing anything. It exits with code 1 if `SHA256SUMS` or the README list is out of date.
 
 </details>
 
