@@ -22,6 +22,15 @@ Every `.ufn` file below is byte-identical to the official FNIRSI download (check
 
 To check a download on Windows: `Get-FileHash .\Fnb58V1.15.ufn`
 
+## PC software (UsbMeter, Windows only)
+
+| Version | Date | File | SHA-256 |
+|---|---|---|---|
+| v0.0.7 | 2025-09-23 | [UsbMeter-software-v0.0.7.zip](UsbMeter-software-v0.0.7.zip) | `d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7` |
+| v0.0.6 | 2022-06-29 | [UsbMeter-software-v0.0.6.zip](UsbMeter-software-v0.0.6.zip) | `97f5e46168be9a18decd80e014732d64916879cb4dd132e76273664b2da82670` |
+
+v0.0.7 is the zip FNIRSI publishes on its [software page](https://www.fnirsi.com/pages/software), unchanged. v0.0.6 is from the original archive; FNIRSI's site now offers only v0.0.7.
+
 ## Quick FAQ
 
 ### How do I upgrade the firmware?
