@@ -122,8 +122,28 @@ sha256sum Fnb58V1.15.ufn
 
 ## 🔐 Checksums
 
+[`SHA256SUMS`](SHA256SUMS) lists the SHA-256 of every firmware, software and manual file. To check a whole clone or download at once, run one of these from the repo root:
+
+**Windows (PowerShell)**
+
+```powershell
+Get-Content SHA256SUMS | ForEach-Object { $h, $f = $_ -split "  ", 2; if ((Get-FileHash $f).Hash -eq $h) { "OK    $f" } else { "FAIL  $f" } }
+```
+
+**Linux**
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+**macOS**
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
 <details>
-<summary><b>SHA-256 for every firmware and software file</b></summary>
+<summary><b>Show all checksums</b></summary>
 
 ```text
 ac190daf5df1b9465c709845853aed1875b66e52eed665d9ba870fc3aa57826a  FNB58-firmware-v1.15/Fnb58V1.15.ufn
@@ -137,9 +157,9 @@ bc9e9e9bd96c0ab4007cac02c79dac0e975c517979f985fe16dbb22eb523b30a  FNB58-firmware
 da6f56a35dcaca093a307fa5cf74a74ea959b196e6c782a35fdd37c9381bdee7  FNB58-firmware-v0.50/Fnb58V0.50.ufn
 d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7  UsbMeter-software-v0.0.7.zip
 97f5e46168be9a18decd80e014732d64916879cb4dd132e76273664b2da82670  UsbMeter-software-v0.0.6.zip
+8b621cade5a43c909052e87f2509fc9e3f2ec9c5d99be77393f365d95419e487  FNB58-manual-v2.2.pdf
+07d438d6abb1c2935b4a10153d1ea01eff873386d2368983d9294e84bcb3a689  FNB58-manual-v2.pdf
 ```
-
-Save this as `SHA256SUMS` and run `sha256sum -c SHA256SUMS` from the repo root to check everything at once.
 
 </details>
 
@@ -158,6 +178,7 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
 │   ├── Fnb58VX.YY.ufn       firmware image
 │   └── Readme.txt           changelog
 ├── UsbMeter-software-vX.Y.Z.zip
+├── SHA256SUMS               checksums for every file
 ├── FNB58-manual-v2.2.pdf
 └── FNB58-manual-v2.pdf
 ```
