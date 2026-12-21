@@ -66,6 +66,9 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 
 <sub>² Only on FNIRSI's Chinese site, [fnirsi.cn](https://www.fnirsi.cn/firmware.html), so far. The zip is unchanged: it holds `FnirsiUsbMeter_V1.0.2_x64.exe` and a Chinese changelog calling this the first official release of the new PC software. It hasn't been tested here, so the upgrade guide below still uses v0.0.7.</sub>
 
+> [!TIP]
+> UsbMeter v1.0.2 starts in Chinese but has a full English translation built in. To switch, click the menu button (the first of the four buttons at the top right, beside minimize, maximize and close), hover over **语言** (Language) and pick **English**. The change applies immediately and is saved to `FnirsiUsbMeter.ini`. The same menu also offers Traditional Chinese, Russian, Japanese, Portuguese and Spanish.
+
 > [!NOTE]
 > Windows only. FNIRSI doesn't offer a macOS or Linux version.
 
