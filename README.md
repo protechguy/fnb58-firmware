@@ -22,7 +22,7 @@
 |:---:|---|---|
 | 🔧 | **Firmware v1.20** (latest, December 2026) | [`Fnb58V1.20.ufn`](FNB58-firmware-v1.20/Fnb58V1.20.ufn) |
 | 💻 | **UsbMeter v0.0.7** (Windows flashing app, used in the upgrade guide) | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) |
-| 🆕 | **UsbMeter v1.0.2** (FNIRSI's new Windows PC app, December 2026) | [`UsbMeter-software-v1.0.2.zip`](UsbMeter-software-v1.0.2.zip) |
+| 🆕 | **UsbMeter v1.0.2** (FNIRSI's new Windows PC app, December 2026; [needs firmware v1.20](#-pc-software)) | [`UsbMeter-software-v1.0.2.zip`](UsbMeter-software-v1.0.2.zip) |
 | 📖 | **User manual v2.2** (English) | [`FNB58-manual-v2.2.pdf`](FNB58-manual-v2.2.pdf) |
 
 > [!TIP]
