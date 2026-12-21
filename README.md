@@ -8,7 +8,7 @@
 [![PC software](https://img.shields.io/badge/UsbMeter-v1.0.2-0969da?style=for-the-badge)](UsbMeter-software-v1.0.2.zip)
 [![Firmware versions](https://img.shields.io/badge/versions-10-8250df?style=for-the-badge)](#-firmware)
 [![Verified](https://img.shields.io/badge/verified-SHA--256-e16f24?style=for-the-badge)](#-checksums)
-[![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/fnb58-firmware/checksums.yml?branch=main&label=checksums&style=for-the-badge)](https://github.com/protechguy/fnb58-firmware/actions/workflows/checksums.yml)
+[![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnb58/checksums.yml?branch=main&label=checksums&style=for-the-badge)](https://github.com/protechguy/nifty-fnb58/actions/workflows/checksums.yml)
 
 [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
 
@@ -28,11 +28,11 @@
 > [!TIP]
 > New to flashing? Grab the firmware and UsbMeter v0.0.7 above, then follow the [upgrade guide](#-upgrade-guide).
 >
-> Want to hear about new firmware? Click **Watch → Custom → Releases** at the top of this page. Every version is published as a [release](https://github.com/protechguy/fnb58-firmware/releases), and the [latest one](https://github.com/protechguy/fnb58-firmware/releases/latest) always points at the newest `.ufn`.
+> Want to hear about new firmware? Click **Watch → Custom → Releases** at the top of this page. Every version is published as a [release](https://github.com/protechguy/nifty-fnb58/releases), and the [latest one](https://github.com/protechguy/nifty-fnb58/releases/latest) always points at the newest `.ufn`.
 
 ## 🔧 Firmware
 
-Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-12-20). Each folder also holds the full changelog in `Readme.txt`, and each version is a [GitHub release](https://github.com/protechguy/fnb58-firmware/releases) with the `.ufn` attached.
+Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-12-20). Each folder also holds the full changelog in `Readme.txt`, and each version is a [GitHub release](https://github.com/protechguy/nifty-fnb58/releases) with the `.ufn` attached.
 
 | Version | Released | What changed |
 |---|---|---|
@@ -184,7 +184,7 @@ d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7  UsbMeter-softw
 
 This is an unofficial, community-maintained archive. It isn't affiliated with FNIRSI. Files come straight from FNIRSI's official downloads and are committed unchanged.
 
-It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb58-archive), which hasn't been updated since July 2023. This fork is actively maintained and tracks every release FNIRSI publishes.
+It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb58-archive), which hasn't been updated since July 2023. This repo is actively maintained and tracks every release FNIRSI publishes.
 
 <details>
 <summary><b>Repository layout</b></summary>
