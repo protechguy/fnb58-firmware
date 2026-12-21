@@ -13,5 +13,8 @@
 # FNIRSI's changelogs ship with their own line endings. Keep them byte-exact.
 FNB58-firmware-v*/*.txt -text
 
+# Shell scripts run on Linux.
+*.sh text eol=lf
+
 # sha256sum -c and Get-FileHash comparisons expect LF, on every OS.
 SHA256SUMS text eol=lf

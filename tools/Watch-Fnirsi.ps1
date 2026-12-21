@@ -27,6 +27,10 @@
 .PARAMETER ReportPath
     Also write the Markdown report to this file.
 
+.PARAMETER ChangesPath
+    When something changed, also write the differences and the full current
+    listings to this file as JSON, for tools/Import-Release.ps1.
+
 .EXAMPLE
     ./tools/Watch-Fnirsi.ps1
     Reports anything new since the snapshot.
@@ -39,16 +43,24 @@
 param(
     [switch]$Update,
     [string]$ReportPath,
+    [string]$ChangesPath,
     [string]$ApiUrl = 'https://fnirsi-product-data-feishu-api.fnirsi001.workers.dev/api/download',
     [string]$CnBaseUrl = 'https://www.fnirsi.cn',
-    [string]$SnapshotPath = (Join-Path $PSScriptRoot 'fnirsi-watch.json'),
+    [string]$SnapshotPath,
     [int]$MaxCnPages = 20
 )
 
 $ErrorActionPreference = 'Stop'
+# Not a parameter default: Windows PowerShell 5.1 leaves $PSScriptRoot empty there with -File.
+if (-not $SnapshotPath) { $SnapshotPath = Join-Path $PSScriptRoot 'fnirsi-watch.json' }
 $ProgressPreference = 'SilentlyContinue'
 $Model = 'FNB58'
 $UserAgent = 'Mozilla/5.0 (compatible; fnb58-archive-watcher)'
+# From PowerShell 7.4, -TimeoutSec only covers connecting. Without this, a
+# download that stalls halfway hangs forever instead of being retried.
+$StallTimeout = @{}
+if ((Get-Command Invoke-WebRequest).Parameters.ContainsKey('OperationTimeoutSeconds')) { $StallTimeout.OperationTimeoutSeconds = 30 }
+
 # Keep this file ASCII: Windows PowerShell 5.1 reads BOM-less UTF-8 as ANSI.
 # Chinese page text is matched with regex \u escapes instead.
 $CnDownloadButton = '\u70b9\u51fb\u4e0b\u8f7d'   # "click to download"
@@ -62,7 +74,7 @@ function Get-Url([string]$Url) {
     $delay = 5
     for ($attempt = 1; $attempt -le 5; $attempt++) {
         try {
-            $r = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 60 -UserAgent $UserAgent
+            $r = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 60 -UserAgent $UserAgent @StallTimeout
             return [System.Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray())
         } catch {
             $status = $null
@@ -252,7 +264,7 @@ if ($removed.Count) {
     foreach ($i in $removed) { [void]$sb.AppendLine("- $(Format-Item $i)") }
     [void]$sb.AppendLine()
 }
-[void]$sb.AppendLine('### To update the archive')
+[void]$sb.AppendLine('### To update the archive by hand')
 [void]$sb.AppendLine('1. Download the new files and add them in the usual layout.')
 [void]$sb.AppendLine('2. Run `./tools/Update-Checksums.ps1` and update the README tables.')
 [void]$sb.AppendLine('3. Run `./tools/Watch-Fnirsi.ps1 -Update` to accept the new listings, and commit everything together.')
@@ -260,4 +272,19 @@ if ($removed.Count) {
 $report = $sb.ToString()
 Write-Output $report
 if ($ReportPath) { [System.IO.File]::WriteAllText($ReportPath, $report, (New-Object System.Text.UTF8Encoding($false))) }
+if ($ChangesPath) {
+    # The Id names this exact set of changes, so a rerun can tell it's the same one.
+    $parts = @($added + $changed | ForEach-Object { "+$(Get-Key $_)|$($_.Name)|$($_.Version)" }) +
+        @($removed | ForEach-Object { "-$(Get-Key $_)" })
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $hash = $sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes(($parts -join "`n")))
+    $changes = [pscustomobject]@{
+        Id      = -join ($hash[0..4] | ForEach-Object { $_.ToString('x2') })
+        Added   = $added
+        Changed = $changed
+        Removed = $removed
+        Current = $current
+    }
+    [System.IO.File]::WriteAllText($ChangesPath, (ConvertTo-Json -InputObject $changes -Depth 5), (New-Object System.Text.UTF8Encoding($false)))
+}
 exit 10
