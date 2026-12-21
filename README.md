@@ -22,7 +22,7 @@
 |:---:|---|---|
 | 🔧 | **Firmware v1.20** (latest, December 2026) | [`Fnb58V1.20.ufn`](FNB58-firmware-v1.20/Fnb58V1.20.ufn) |
 | 💻 | **UsbMeter v0.0.7** (Windows flashing app, used in the upgrade guide) | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) |
-| 🆕 | **UsbMeter v1.0.2** (FNIRSI's new Windows PC app, December 2026) | [`UsbMeter-software-v1.0.2.zip`](UsbMeter-software-v1.0.2.zip) |
+| 🆕 | **UsbMeter v1.0.2** (FNIRSI's new Windows PC app, December 2026; [needs firmware v1.20](#-pc-software)) | [`UsbMeter-software-v1.0.2.zip`](UsbMeter-software-v1.0.2.zip) |
 | 📖 | **User manual v2.2** (English) | [`FNB58-manual-v2.2.pdf`](FNB58-manual-v2.2.pdf) |
 
 > [!TIP]
@@ -64,7 +64,13 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 | **v0.0.7** | 2025‑09‑23 | [zip](UsbMeter-software-v0.0.7.zip) | Portable. FNIRSI's current release on fnirsi.com |
 | v0.0.6 | 2022‑06‑29 | [zip](UsbMeter-software-v0.0.6.zip) | Portable. No longer offered by FNIRSI |
 
-<sub>² Only on FNIRSI's Chinese site, [fnirsi.cn](https://www.fnirsi.cn/firmware.html), so far. The zip is unchanged: it holds `FnirsiUsbMeter_V1.0.2_x64.exe` and a Chinese changelog calling this the first official release of the new PC software. It hasn't been tested here, so the upgrade guide below still uses v0.0.7.</sub>
+<sub>² Only on FNIRSI's Chinese site, [fnirsi.cn](https://www.fnirsi.cn/firmware.html), so far. The zip is unchanged: it holds `FnirsiUsbMeter_V1.0.2_x64.exe` and a Chinese changelog calling this the first official release of the new PC software. It reads correctly on an FNB58 running firmware v1.20, but needs that firmware first, so the upgrade guide below still uses v0.0.7.</sub>
+
+> [!WARNING]
+> UsbMeter v1.0.2 needs FNB58 firmware **v1.20** or newer, which added the protocol the new app uses. On older firmware it still connects, but the readings come out roughly 10x too high: volts, amps and even the tester's temperature, which shows several hundred degrees. Flash v1.20 with UsbMeter v0.0.7 first, using the [upgrade guide](#-upgrade-guide), then switch to v1.0.2.
+
+> [!TIP]
+> UsbMeter v1.0.2 starts in Chinese but has a full English translation built in. To switch, click the menu button (the first of the four buttons at the top right, beside minimize, maximize and close), hover over **语言** (Language) and pick **English**. The change applies immediately and is saved to `FnirsiUsbMeter.ini`. The same menu also offers Traditional Chinese, Russian, Japanese, Portuguese and Spanish.
 
 > [!NOTE]
 > Windows only. FNIRSI doesn't offer a macOS or Linux version.
