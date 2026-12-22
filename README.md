@@ -289,7 +289,7 @@ Pull requests that touch these scripts run `./tools/Test-Import.ps1`, which rebu
 
 **Artwork.** The banner, ports diagram and icons in `.github/assets/` are drawn by [`docs/readme-theme/gen.py`](docs/readme-theme/gen.py). They carry no version numbers, so a new release never needs a redraw. The rotating GIFs are recorded from the 3D demo.
 
-**3D demo.** [`docs/demo/index.html`](docs/demo/index.html) is a single page with no dependencies, so you can also open it straight from disk. The [Demo site workflow](.github/workflows/pages.yml) publishes that folder to GitHub Pages whenever it changes on `main`.
+**3D demo.** [`docs/demo/index.html`](docs/demo/index.html) is a single page with no dependencies, so you can also open it straight from disk. The [Demo site workflow](.github/workflows/pages.yml) publishes that folder to GitHub Pages whenever it changes on `main`. [`preview.png`](docs/demo/preview.png) is the picture that appears when someone shares the demo link.
 
 **Dependencies.** [Dependabot](.github/dependabot.yml) opens one pull request a month when the Actions used here have new versions.
 
