@@ -7,7 +7,7 @@
 
 [![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnb58/checksums.yml?branch=main&label=checksums&style=flat-square)](https://github.com/protechguy/nifty-fnb58/actions/workflows/checksums.yml)
 
-[3D demo](#-3d-demo) • [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
+[3D demo](#-3d-demo) • [Buy This Now](#-buy-this-now) • [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
 
 </div>
 
@@ -42,6 +42,14 @@
 </div>
 
 Turn the tester around, press its buttons and try its menus in [the 3D demo](https://protechguy.github.io/nifty-fnb58/). It runs in your browser, on a computer or phone. The demo is unofficial: its readings are simulated and some menus are approximate.
+
+## 🛒 Buy This Now
+
+As an Amazon Associate I earn from qualifying purchases. The links in this section are affiliate links.
+
+| Item | Where to buy |
+|---|---|
+| **FNIRSI FNB58** USB tester | [See the FNB58 on Amazon](https://link.amazon/B08gEsdPW) |
 
 ## 🔧 Firmware
 
