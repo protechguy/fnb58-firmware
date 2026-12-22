@@ -9,7 +9,7 @@
       Firmware   becomes FNB58-firmware-vX.YY/ with the .ufn and its changelog.
       UsbMeter   is saved unchanged as UsbMeter-software-vX.Y.Z.zip.
 
-    It then updates the README tables and badges, SHA256SUMS and the snapshot
+    It then updates the README tables and download cards, SHA256SUMS and the snapshot
     in tools/fnirsi-watch.json, and writes a pull request description.
 
     It never overwrites a file that's already in the archive. If FNIRSI lists a
@@ -78,7 +78,7 @@ function Save-Url([string]$Url, [string]$Path) {
     $delay = 5
     for ($attempt = 1; ; $attempt++) {
         try {
-            Invoke-WebRequest -Uri $Url -OutFile $Path -UseBasicParsing -TimeoutSec 300 -UserAgent $UserAgent @StallTimeout
+            Invoke-WebRequest -Uri $Url -OutFile $Path -UseBasicParsing -TimeoutSec 60 -UserAgent $UserAgent @StallTimeout
             return
         } catch {
             if ($attempt -eq 5) { throw "the download failed 5 times ($($_.Exception.Message))" }
@@ -277,14 +277,10 @@ function Import-Firmware($Item, $Ufn, $Texts) {
         $script:readme = [regex]::Replace($script:readme, $rowPattern, { param($m) $m.Value.Replace($LatestBadge, '') }, 'Multiline')
     }
     Add-TableRow 'firmware' $rowPattern $version "| [**v$version**]($folderName)$badge | $shownDate | $summary |"
-    $count = $previous.Count + 1
-    Edit-Readme 'firmware count badge' 'badge/versions-\d+-' { "badge/versions-$count-" }
     if ($isNewest) {
-        $when = if ($date) { 'latest, ' + $date.ToString('MMMM yyyy', $invariant) } else { 'latest' }
-        Edit-Readme 'latest firmware badge' 'badge/firmware-v[\d.]+-(.*?)\]\(FNB58-firmware-v[\d.]+\)' {
-            param($m) "badge/firmware-v$version-$($m.Groups[1].Value)]($folderName)" }
-        Edit-Readme 'quick download firmware row' '\*\*Firmware v[\d.]+\*\* \(latest[^)]*\) \| \[`[^`]+`\]\([^)]+\)' {
-            "**Firmware v$version** ($when) | [``$ufnName``]($folderName/$ufnName)" }
+        $when = if ($date) { "latest $([char]0x00B7) " + $date.ToString('MMMM yyyy', $invariant) } else { 'latest' }
+        Edit-Readme 'firmware download card' '<b>Firmware v[\d.]+</b><br><sub>latest[^<]*</sub><br><br><a href="[^"]+"><code>[^<]+</code></a>' {
+            "<b>Firmware v$version</b><br><sub>$when</sub><br><br><a href=`"$folderName/$ufnName`"><code>$ufnName</code></a>" }
         Edit-Readme 'FAQ on which firmware to install' '^The latest, v[\d.]+, ' { "The latest, v$version, " }
         Edit-Readme 'PowerShell hash example' '^Get-FileHash \.\\Fnb58V[\d.]+\.ufn' { "Get-FileHash .\$ufnName" }
         Edit-Readme 'sha256sum example' '^sha256sum Fnb58V[\d.]+\.ufn' { "sha256sum $ufnName" }
@@ -336,14 +332,10 @@ function Import-Software($Item, $Exe, $Entries, $Texts, [string]$ZipPath) {
     $shownDate = (Format-Date $built) -replace '-', $NbHyphen
     Add-TableRow 'PC software' $rowPattern $version "| **v$version**$badge | $shownDate | [zip]($name) | TODO: describe this version |"
     if ($isNewest) {
-        Edit-Readme 'UsbMeter badge' 'badge/UsbMeter-v[\d.]+-(.*?)\]\(UsbMeter-software-v[\d.]+\.zip\)' {
-            param($m) "badge/UsbMeter-v$version-$($m.Groups[1].Value)]($name)" }
         $old = [regex]::Escape($previous[0])
         $when = $built.ToString('MMMM yyyy', $invariant)
-        Edit-Readme 'quick download UsbMeter row' "\*\*UsbMeter v$old\*\* (\(.*\)) \| \[``[^``]+``\]\([^)]+\)" {
-            param($m)
-            $about = $m.Groups[1].Value -replace '(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}', $when
-            "**UsbMeter v$version** $about | [``$name``]($name)" }
+        Edit-Readme 'quick download note on the newest UsbMeter' "\*\*UsbMeter v$old\*\* \([^)]*\): \[``[^``]+``\]\([^)]+\)" {
+            "**UsbMeter v$version** ($when): [``$name``]($name)" }
     }
 
     $script:draft = $true
