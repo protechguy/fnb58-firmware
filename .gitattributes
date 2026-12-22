@@ -9,6 +9,7 @@
 *.pdf binary
 *.png binary
 *.jpg binary
+*.gif binary
 
 # FNIRSI's changelogs ship with their own line endings. Keep them byte-exact.
 FNB58-firmware-v*/*.txt -text
