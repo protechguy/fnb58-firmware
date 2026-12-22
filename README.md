@@ -206,6 +206,8 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
 │   ├── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
 │   ├── Sync-Releases.ps1    publishes a GitHub release per firmware version
 │   ├── Watch-Fnirsi.ps1     checks FNIRSI for new releases
+│   ├── Import-Release.ps1   adds what the watcher found
+│   ├── Test-Import.ps1      replays past releases to test the import
 │   └── fnirsi-watch.json    what FNIRSI listed at the last update
 ├── FNB58-manual-v2.2.pdf
 └── FNB58-manual-v2.pdf
@@ -216,6 +218,8 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
 <details>
 <summary><b>Adding a new release</b></summary>
 <br>
+
+New firmware and UsbMeter versions normally arrive as a pull request from the release watcher, described below. Work through its *Before merging* list, then merge it. To add something by hand:
 
 1. Add the files using the same naming: `FNB58-firmware-vX.YY/`, `UsbMeter-software-vX.Y.Z.zip` or `FNB58-manual-vX.pdf`.
 2. Run the checksum script from the repo root. It works in Windows PowerShell 5.1 and PowerShell 7 on any OS.
@@ -236,7 +240,18 @@ Run `./tools/Update-Checksums.ps1 -Check` to verify without changing anything. I
 
 The [Checksums workflow](.github/workflows/checksums.yml) runs that same check on every push and pull request, on both Windows PowerShell 5.1 and PowerShell 7, and also runs `sha256sum -c`. A pull request that adds files without updating the checksums fails.
 
-**Release watcher.** The [Watch FNIRSI workflow](.github/workflows/watch-fnirsi.yml) runs `tools/Watch-Fnirsi.ps1` every day. It reads FNB58 listings from FNIRSI's international download feed and its Chinese firmware list ([fnirsi.cn](https://www.fnirsi.cn/firmware.html)), which has carried releases first, and compares them with `tools/fnirsi-watch.json`. When something is new, changed or removed, it opens an issue titled *New FNIRSI FNB58 release detected* (or updates the open one). If Issues are turned off, the run fails instead, so GitHub emails a notification. It also fails if a FNIRSI site can't be read or its layout changes, so it never goes quiet without telling you.
+**Release watcher.** The [Watch FNIRSI workflow](.github/workflows/watch-fnirsi.yml) runs `tools/Watch-Fnirsi.ps1` every day. It reads FNB58 listings from FNIRSI's international download feed and its Chinese firmware list ([fnirsi.cn](https://www.fnirsi.cn/firmware.html)), which has carried releases first, and compares them with `tools/fnirsi-watch.json`. When something is new, changed or removed, `tools/Import-Release.ps1` downloads it, adds the files unchanged, updates the README, `SHA256SUMS` and the snapshot, and the workflow opens a pull request. The pull request is a draft when something needs writing first, such as a translation of a Chinese-only changelog. Closing it without merging dismisses those changes.
+
+The script never overwrites a file in the archive. Manuals and anything it can't identify go in an issue titled *New FNIRSI FNB58 release detected* instead. So does everything else if the pull request can't be opened. That needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**; without it, the issue links to a prepared branch. If Issues are turned off, the run fails instead, so GitHub emails a notification. It also fails if a FNIRSI site can't be read or its layout changes, so it never goes quiet without telling you.
+
+To run the import yourself:
+
+```powershell
+./tools/Watch-Fnirsi.ps1 -ChangesPath changes.json
+./tools/Import-Release.ps1 -ChangesPath changes.json -OutDir out
+```
+
+Pull requests that touch these scripts run `./tools/Test-Import.ps1`, which rebuilds past releases from FNIRSI's sites and checks they match the archive byte for byte.
 
 **Releases.** The [Releases workflow](.github/workflows/releases.yml) runs `tools/Sync-Releases.ps1` whenever firmware lands on `main`. It creates release `vX.YY` for any firmware folder that doesn't have one, attaches the `.ufn` and uses that version's changelog entry as the notes. The newest version is marked as latest. It won't publish a file that doesn't match `SHA256SUMS`, and on every run it checks that each published `.ufn` on GitHub still matches. Pull requests get a dry run, on Windows PowerShell 5.1 and PowerShell 7, that shows the notes it would publish. To preview it yourself, run `./tools/Sync-Releases.ps1 -DryRun`; it needs the [GitHub CLI](https://cli.github.com/).
 
