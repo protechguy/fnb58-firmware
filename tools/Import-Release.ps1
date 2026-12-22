@@ -16,7 +16,8 @@
     version the archive already has, the bytes are compared and the result is
     reported. Anything it can't place (manuals, .rar files, a version it can't
     read, different bytes for a known version) is left out of the snapshot, so
-    the watcher keeps reporting it until someone deals with it.
+    the watcher keeps reporting it until someone deals with it. An import that
+    fails halfway is undone.
 
     Nothing that's downloaded is ever run.
 
@@ -234,6 +235,7 @@ function Import-Firmware($Item, $Ufn, $Texts) {
     $previous = @(Get-FirmwareVersions)
     $isNewest = $previous.Count -eq 0 -or [version]$version -gt [version]$previous[0]
 
+    $script:created += $folder   # noted first, so a failed import can be undone
     [void](New-Item -ItemType Directory -Path $folder)
     [System.IO.File]::WriteAllBytes((Join-Path $folder $ufnName), $bytes)
     $log = $null
@@ -319,6 +321,7 @@ function Import-Software($Item, $Exe, $Entries, $Texts, [string]$ZipPath) {
 
     $previous = @(Get-SoftwareVersions)
     $isNewest = $previous.Count -eq 0 -or [version]$version -gt [version]$previous[0]
+    $script:created += $target   # noted first, so a failed import can be undone
     Copy-Item -LiteralPath $ZipPath -Destination $target
     $log = @($Texts | Where-Object { $_.Name -match '[^\x00-\x7F]|^readme' })[0]
     $logText = if ($log) { ConvertFrom-TextBytes (Read-Entry $log 1MB) } else { '' }
@@ -389,6 +392,11 @@ try {
         Sort-Object @{ Expression = { $_.Source }; Descending = $true }, @{ Expression = { if ($_.Version) { [version]$_.Version } else { [version]'0.0' } } })
     foreach ($item in $queue) {
         $label = "$(ConvertTo-SafeText $item.Name) on $($item.Source)"
+        $script:created = @()
+        $before = @{
+            readme = $script:readme; added = $script:added; done = $script:done
+            todo = $script:todo; notes = $script:notes; draft = $script:draft
+        }
         try {
             Import-Item $item $work
             Write-Host "Handled $label." -ForegroundColor Green
@@ -396,6 +404,13 @@ try {
             Write-Host "Left $label for a person: $($_.Exception.Message)" -ForegroundColor Yellow
             $leftover += "**$label**: $(ConvertTo-SafeText $_.Exception.Message). <$($item.Url)>"
             $skipped[(Get-Key $item)] = $true
+            # All or nothing: take back the files and text of a half-done import,
+            # or they'd be committed with the downloads that worked. Only paths
+            # this import created are listed. If one can't be removed, stop.
+            foreach ($path in $script:created) {
+                if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Recurse -Force }
+            }
+            foreach ($name in $before.Keys) { Set-Variable -Name $name -Scope Script -Value $before[$name] }
         }
     }
 } finally {
