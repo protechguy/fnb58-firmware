@@ -41,9 +41,8 @@ try {
     $original = (Read-Lf (Join-Path $root 'README.md')) -split "`n"
     $removedRows = '^\| \[\*\*v1\.(15|20)\*\*\]|^\| \*\*v1\.0\.2\*\*'
     $rolled = $original | Where-Object { $_ -notmatch $removedRows } | ForEach-Object {
-        if ($_ -match 'badge/firmware-v|\*\*Firmware v|^The latest, v|^Get-FileHash \.|^sha256sum Fnb') { $_ -replace '1\.20', '1.14' }
-        elseif ($_ -match 'badge/UsbMeter-v|\*\*UsbMeter v1\.0\.2') { $_ -replace '1\.0\.2', '0.0.9' }
-        elseif ($_ -match 'badge/versions-') { $_ -replace 'versions-\d+', 'versions-1' }
+        if ($_ -match '<b>Firmware v|^The latest, v|^Get-FileHash \.|^sha256sum Fnb') { $_ -replace '1\.20', '1.14' }
+        elseif ($_ -match '\*\*UsbMeter v1\.0\.2\*\* \(') { $_ -replace '1\.0\.2', '0.0.9' }
         else { $_ }
     }
     # A stand-in for the previous newest UsbMeter, so its quick download row is unique.
@@ -75,7 +74,7 @@ try {
 
     # Everything in the README comes back except the wording of the new rows.
     $result = (Read-Lf $readmePath) -split "`n"
-    $lost = @($original | Where-Object { $_ -notmatch $removedRows -and $_ -notmatch 'badge/versions-' -and $result -cnotcontains $_ })
+    $lost = @($original | Where-Object { $_ -notmatch $removedRows -and $result -cnotcontains $_ })
     Assert ($lost.Count -eq 0) "README lines are restored$(if ($lost.Count) { ': missing ' + ($lost -join ' // ') })"
     $order = @($result | ForEach-Object { if ($_ -match '^\| \[?\*{0,2}v([\d.]+)\*{0,2}.*\((?:FNB58-firmware|UsbMeter-software)') { $Matches[1] } })
     $expected = @($original | ForEach-Object { if ($_ -match '^\| \[?\*{0,2}v([\d.]+)\*{0,2}.*\((?:FNB58-firmware|UsbMeter-software)') { $Matches[1] } })

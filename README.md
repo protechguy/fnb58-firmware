@@ -1,32 +1,30 @@
 <div align="center">
 
-# FNIRSI FNB58 Archive
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.svg">
+  <img alt="FNIRSI FNB58 firmware archive: every firmware, PC app and manual, byte-identical to FNIRSI's downloads" src=".github/assets/hero-light.svg" width="100%">
+</picture>
 
-**Every firmware, PC app and manual for the FNIRSI FNB58 USB tester, in one place.**
-
-[![Latest firmware](https://img.shields.io/badge/firmware-v1.20-2ea44f?style=for-the-badge)](FNB58-firmware-v1.20)
-[![PC software](https://img.shields.io/badge/UsbMeter-v1.0.2-0969da?style=for-the-badge)](UsbMeter-software-v1.0.2.zip)
-[![Firmware versions](https://img.shields.io/badge/versions-10-8250df?style=for-the-badge)](#-firmware)
-[![Verified](https://img.shields.io/badge/verified-SHA--256-e16f24?style=for-the-badge)](#-checksums)
-[![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnb58/checksums.yml?branch=main&label=checksums&style=for-the-badge)](https://github.com/protechguy/nifty-fnb58/actions/workflows/checksums.yml)
+[![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnb58/checksums.yml?branch=main&label=checksums&style=flat-square)](https://github.com/protechguy/nifty-fnb58/actions/workflows/checksums.yml)
 
 [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
 
 </div>
 
----
-
 ## ⬇️ Quick download
 
-| | What | Get it |
-|:---:|---|---|
-| 🔧 | **Firmware v1.20** (latest, December 2026) | [`Fnb58V1.20.ufn`](FNB58-firmware-v1.20/Fnb58V1.20.ufn) |
-| 💻 | **UsbMeter v0.0.7** (Windows flashing app, used in the upgrade guide) | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) |
-| 🆕 | **UsbMeter v1.0.2** (FNIRSI's new Windows PC app, December 2026; [needs firmware v1.20](#-pc-software)) | [`UsbMeter-software-v1.0.2.zip`](UsbMeter-software-v1.0.2.zip) |
-| 📖 | **User manual v2.2** (English) | [`FNB58-manual-v2.2.pdf`](FNB58-manual-v2.2.pdf) |
+<table>
+<tr>
+<td align="center" width="33%"><img src=".github/assets/icon-chip.svg" width="44" alt=""><br><b>Firmware v1.20</b><br><sub>latest · December 2026</sub><br><br><a href="FNB58-firmware-v1.20/Fnb58V1.20.ufn"><code>Fnb58V1.20.ufn</code></a></td>
+<td align="center" width="33%"><img src=".github/assets/icon-app.svg" width="44" alt=""><br><b>UsbMeter v0.0.7</b><br><sub>Windows flashing and logging app</sub><br><br><a href="UsbMeter-software-v0.0.7.zip"><code>UsbMeter-software-v0.0.7.zip</code></a></td>
+<td align="center" width="33%"><img src=".github/assets/icon-book.svg" width="44" alt=""><br><b>User manual v2.2</b><br><sub>English · 22 pages</sub><br><br><a href="FNB58-manual-v2.2.pdf"><code>FNB58-manual-v2.2.pdf</code></a></td>
+</tr>
+</table>
 
 > [!TIP]
 > New to flashing? Grab the firmware and UsbMeter v0.0.7 above, then follow the [upgrade guide](#-upgrade-guide).
+>
+> Already on firmware v1.20 or newer? You can use FNIRSI's new Windows PC app, **UsbMeter v1.0.2** (December 2026): [`UsbMeter-software-v1.0.2.zip`](UsbMeter-software-v1.0.2.zip). [Read this first](#-pc-software).
 >
 > Want to hear about new firmware? Click **Watch → Custom → Releases** at the top of this page. Every version is published as a [release](https://github.com/protechguy/nifty-fnb58/releases), and the [latest one](https://github.com/protechguy/nifty-fnb58/releases/latest) always points at the newest `.ufn`.
 
@@ -82,20 +80,28 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 | **v2.2** (English) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2022‑11 | 22 | [`FNB58-manual-v2.2.pdf`](FNB58-manual-v2.2.pdf) |
 | v2 (English) | 2022‑08 | 22 | [`FNB58-manual-v2.pdf`](FNB58-manual-v2.pdf) |
 
-<sub>The v2.2 here is the high-resolution original. FNIRSI's site currently serves the same text with heavily compressed images.</sub>
+<sub>The v2.2 here is the high-resolution original. FNIRSI's site currently serves the same text with heavily compressed images. The firmware upgrade steps are on page 21 of the PDF.</sub>
 
 ## 🚀 Upgrade guide
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/ports-dark.svg">
+  <img alt="FNB58 ports, with the USB-A plug on the left. Ends: USB-A input plug and USB-A output socket. Button edge: Micro-USB PC port next to the plug, then the left/OK/right toggle and the BACK button. Port edge: USB-C input, Micro-USB input, USB-C output and the PD communication switch" src=".github/assets/ports-light.svg" width="100%">
+</picture>
+
+> [!CAUTION]
+> Keep the inputs and outputs at **28 V or less** and the PC port at **16 V or less**. Use one input and one output at a time; the PC port can be connected as well. These limits are from the manual's safety precautions.
+
 ```mermaid
 flowchart LR
-    A["📦 Unzip UsbMeter<br/>and run it"] --> B["⏺️ Hold the middle button<br/>and plug USB into<br/>the top PC port"]
+    A["📦 Unzip UsbMeter<br/>and run it"] --> B["⏺️ Hold the middle button<br/>and plug USB into<br/>the PC port"]
     B --> C["✅ System tab shows<br/>Operating mode: bootloader"]
     C --> D["📂 Open the<br/>.ufn file"]
     D --> E["🔄 Click upgrade<br/>and wait"]
 ```
 
 1. **Unzip UsbMeter v0.0.7** anywhere on your PC and run `UsbMeter.exe`.
-2. **Enter bootloader mode.** Hold down the middle button (center press of the back/forward toggle) while plugging a Micro USB cable into the **top** port labeled **PC**.
+2. **Enter bootloader mode.** Hold down the middle button (center press of the back/forward toggle) while plugging a Micro USB cable into the port labeled **PC**, on the same edge as the buttons. The other Micro USB port, on the opposite edge, is a measuring input.
 3. **Confirm the connection.** UsbMeter should detect the device. On the **System** tab, check that it says `Operating mode: bootloader`.
 4. **Load the firmware.** Click the open file icon (yellow folder) and pick the `.ufn` file.
 5. **Flash it.** Click the upgrade icon (green recycle arrows) and wait for it to finish.
@@ -109,7 +115,7 @@ flowchart LR
 <summary><b>How do I deal with PD detection loops?</b></summary>
 <br>
 
-Power the unit from the PC port (the top Micro USB) when detecting PD. The tester then stays powered while the USB-C port cycles its voltage, which is more reliable than rebooting.
+Power the unit from the PC port (the Micro USB port on the button edge) when detecting PD. The tester then stays powered while the USB-C port cycles its voltage, which is more reliable than rebooting.
 
 </details>
 
@@ -190,7 +196,7 @@ d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7  UsbMeter-softw
 
 This is an unofficial, community-maintained archive. It isn't affiliated with FNIRSI. Files come straight from FNIRSI's official downloads and are committed unchanged.
 
-It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb58-archive), which hasn't been updated since July 2023. This repo is actively maintained and tracks every release FNIRSI publishes.
+It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb58-archive), which hasn't been updated since July 2023. This repo is actively maintained and tracks every release FNIRSI publishes. Its sibling, [protechguy/nifty-fnac-28](https://github.com/protechguy/nifty-fnac-28), does the same for the FNAC-28.
 
 <details>
 <summary><b>Repository layout</b></summary>
@@ -202,6 +208,7 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
 │   └── Readme.txt           changelog
 ├── UsbMeter-software-vX.Y.Z.zip
 ├── SHA256SUMS               checksums for every file
+├── docs/readme-theme/       draws the banner and ports diagram
 ├── tools/
 │   ├── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
 │   ├── Sync-Releases.ps1    publishes a GitHub release per firmware version
@@ -234,7 +241,7 @@ New firmware and UsbMeter versions normally arrive as a pull request from the re
    ./tools/Watch-Fnirsi.ps1 -Update
    ```
 
-4. Add the new version to the tables above and commit. Once it's on `main`, the Releases workflow publishes it as a GitHub release.
+4. Add the new version to the tables and the *Quick download* cards above, then commit. Once it's on `main`, the Releases workflow publishes it as a GitHub release.
 
 Run `./tools/Update-Checksums.ps1 -Check` to verify without changing anything. It exits with code 1 if `SHA256SUMS` or the README list is out of date.
 
@@ -254,6 +261,8 @@ To run the import yourself:
 Pull requests that touch these scripts run `./tools/Test-Import.ps1`, which rebuilds past releases from FNIRSI's sites and checks they match the archive byte for byte.
 
 **Releases.** The [Releases workflow](.github/workflows/releases.yml) runs `tools/Sync-Releases.ps1` whenever firmware lands on `main`. It creates release `vX.YY` for any firmware folder that doesn't have one, attaches the `.ufn` and uses that version's changelog entry as the notes. The newest version is marked as latest. It won't publish a file that doesn't match `SHA256SUMS`, and on every run it checks that each published `.ufn` on GitHub still matches. Pull requests get a dry run, on Windows PowerShell 5.1 and PowerShell 7, that shows the notes it would publish. To preview it yourself, run `./tools/Sync-Releases.ps1 -DryRun`; it needs the [GitHub CLI](https://cli.github.com/).
+
+**Artwork.** The banner, ports diagram and icons in `.github/assets/` are drawn by [`docs/readme-theme/gen.py`](docs/readme-theme/gen.py). They carry no version numbers, so a new release never needs a redraw.
 
 **Dependencies.** [Dependabot](.github/dependabot.yml) opens one pull request a month when the Actions used here have new versions.
 
