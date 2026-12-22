@@ -2,7 +2,7 @@
 
 The README uses the FNIRSI archive theme from [protechguy/nifty-fnac-28](https://github.com/protechguy/nifty-fnac-28/tree/main/docs/readme-theme). The guide there covers the layout, colors, wording and preview tool. This folder only holds what's specific to the FNB58.
 
-[`gen.py`](gen.py) draws everything in `.github/assets/`. After changing it, run this from the repo root:
+[`gen.py`](gen.py) draws every SVG in `.github/assets/`. The two GIFs are recorded from the [3D demo](../demo/index.html). After changing it, run this from the repo root:
 
 ```sh
 python3 docs/readme-theme/gen.py .

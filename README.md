@@ -7,7 +7,7 @@
 
 [![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnb58/checksums.yml?branch=main&label=checksums&style=flat-square)](https://github.com/protechguy/nifty-fnb58/actions/workflows/checksums.yml)
 
-[Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
+[3D demo](#-3d-demo) • [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
 
 </div>
 
@@ -27,6 +27,21 @@
 > Already on firmware v1.20 or newer? You can use FNIRSI's new Windows PC app, **UsbMeter v1.0.2** (December 2026): [`UsbMeter-software-v1.0.2.zip`](UsbMeter-software-v1.0.2.zip). [Read this first](#-pc-software).
 >
 > Want to hear about new firmware? Click **Watch → Custom → Releases** at the top of this page. Every version is published as a [release](https://github.com/protechguy/nifty-fnb58/releases), and the [latest one](https://github.com/protechguy/nifty-fnb58/releases/latest) always points at the newest `.ufn`.
+
+## 🧊 3D demo
+
+<div align="center">
+
+<a href="https://protechguy.github.io/nifty-fnb58/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-dark.gif">
+  <img alt="Rotating 3D model of the FNB58. Open the interactive 3D demo" src=".github/assets/demo-light.gif" width="720">
+</picture>
+</a>
+
+</div>
+
+Turn the tester around, press its buttons and try its menus in [the 3D demo](https://protechguy.github.io/nifty-fnb58/). It runs in your browser, on a computer or phone. The demo is unofficial: its readings are simulated and some menus are approximate.
 
 ## 🔧 Firmware
 
@@ -208,7 +223,9 @@ It started as a fork of [Rhomboid/fnb58-archive](https://github.com/Rhomboid/fnb
 │   └── Readme.txt           changelog
 ├── UsbMeter-software-vX.Y.Z.zip
 ├── SHA256SUMS               checksums for every file
-├── docs/readme-theme/       draws the banner and ports diagram
+├── docs/
+│   ├── demo/                interactive 3D demo
+│   └── readme-theme/        draws the banner and ports diagram
 ├── tools/
 │   ├── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
 │   ├── Sync-Releases.ps1    publishes a GitHub release per firmware version
@@ -262,7 +279,9 @@ Pull requests that touch these scripts run `./tools/Test-Import.ps1`, which rebu
 
 **Releases.** The [Releases workflow](.github/workflows/releases.yml) runs `tools/Sync-Releases.ps1` whenever firmware lands on `main`. It creates release `vX.YY` for any firmware folder that doesn't have one, attaches the `.ufn` and uses that version's changelog entry as the notes. The newest version is marked as latest. It won't publish a file that doesn't match `SHA256SUMS`, and on every run it checks that each published `.ufn` on GitHub still matches. Pull requests get a dry run, on Windows PowerShell 5.1 and PowerShell 7, that shows the notes it would publish. To preview it yourself, run `./tools/Sync-Releases.ps1 -DryRun`; it needs the [GitHub CLI](https://cli.github.com/).
 
-**Artwork.** The banner, ports diagram and icons in `.github/assets/` are drawn by [`docs/readme-theme/gen.py`](docs/readme-theme/gen.py). They carry no version numbers, so a new release never needs a redraw.
+**Artwork.** The banner, ports diagram and icons in `.github/assets/` are drawn by [`docs/readme-theme/gen.py`](docs/readme-theme/gen.py). They carry no version numbers, so a new release never needs a redraw. The rotating GIFs are recorded from the 3D demo.
+
+**3D demo.** [`docs/demo/index.html`](docs/demo/index.html) is a single page with no dependencies, so you can also open it straight from disk. The [Demo site workflow](.github/workflows/pages.yml) publishes that folder to GitHub Pages whenever it changes on `main`.
 
 **Dependencies.** [Dependabot](.github/dependabot.yml) opens one pull request a month when the Actions used here have new versions.
 
