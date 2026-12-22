@@ -643,7 +643,7 @@ if(matchMedia('(pointer:coarse)').matches){guide.innerHTML='<span>'+icon('drag')
 function frame(t){
  let dt=min(48,t-last),sec=clamp((t-last)/1000,0,.25);last=t;tick(sec);settle(sec);
  let up=S.grav?(rot[1][1]<-.25?true:rot[1][1]>.25?false:flip):false;if(up!==flip){flip=up;status()}
- if(spin){px+=.065*(Math.round(px/(2*PI))*2*PI+.38-px);py+=dt*.00052;redraw=true}
+ if(spin){px+=.065*(Math.round(px/(2*PI))*2*PI+.2-px);py+=dt*.00052;redraw=true}
  if(anim){let k=clamp((t-anim.start)/480,0,1),s=k*k*(3-2*k);px=anim.a+s*anim.x;py=anim.b+s*anim.y;if(k>=1)anim=null;redraw=true}
  let s=top(),every=s&&s.t==='detect'||!s&&S.page===2?50:[1000,400,200][S.rate];if(S.light&&t-lcdAt>every*(gl?1:2.5))status()
  if(redraw)paint();requestAnimationFrame(frame)
