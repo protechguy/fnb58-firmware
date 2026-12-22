@@ -35,7 +35,7 @@
 <a href="https://protechguy.github.io/nifty-fnb58/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-dark.gif">
-  <img alt="Rotating 3D model of the FNB58. Open the interactive 3D demo" src=".github/assets/demo-light.gif" width="720">
+  <img alt="Rotating 3D model of the FNB58. Open the interactive 3D demo" src=".github/assets/demo-light.gif" width="560">
 </picture>
 </a>
 
