@@ -50,6 +50,7 @@ As an Amazon Associate I earn from qualifying purchases. The links in this secti
 | Item | Where to buy |
 |---|---|
 | **FNIRSI FNB58** USB tester | [See the FNB58 on Amazon](https://link.amazon/B08gEsdPW) |
+| **Screen protector** for the FNB58, soft film, 2-pack (WUNIAK) | [See the screen protector on Amazon](https://link.amazon/B0jiZVBzz) |
 
 ## 🔧 Firmware
 
