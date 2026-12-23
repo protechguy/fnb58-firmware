@@ -95,7 +95,7 @@ Every `.ufn` file is byte-identical to FNIRSI's official download (checked 2026-
 > UsbMeter v1.0.2 starts in Chinese but has a full English translation built in. To switch, click the menu button (the first of the four buttons at the top right, beside minimize, maximize and close), hover over **语言** (Language) and pick **English**. The change applies immediately and is saved to `FnirsiUsbMeter.ini`. The same menu also offers Traditional Chinese, Russian, Japanese, Portuguese and Spanish.
 
 > [!NOTE]
-> Windows only. FNIRSI doesn't offer a macOS or Linux version.
+> Windows only. FNIRSI doesn't offer a macOS or Linux version, but there are [community tools](#-related-projects) for both.
 
 ## 📖 Manuals
 
@@ -218,7 +218,20 @@ d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7  UsbMeter-softw
 
 ## 🔗 Related projects
 
-**[giedriuslt/fnb58-firmware](https://github.com/giedriuslt/fnb58-firmware)** by [giedriuslt](https://github.com/giedriuslt) is an open-source replacement firmware for the FNB58, written in Rust. Its features include a ripple scope, a PD sniffer and a scriptable USB console, and its [hardware notes](https://github.com/giedriuslt/fnb58-firmware/blob/master/Hardware.md) map out the tester's insides. It's a separate project: all credit goes to its author and the projects [credited there](https://github.com/giedriuslt/fnb58-firmware#credits), and none of its files are copied here.
+These are separate, unofficial projects. All credit goes to their authors, and none of their files are copied here.
+
+### Linux and Mac tools
+
+**[dossalab/fnirsi-fnb58-firmware-update-tool](https://github.com/dossalab/fnirsi-fnb58-firmware-update-tool)** by [dossalab](https://github.com/dossalab) is a small command-line tool that flashes the `.ufn` files in this archive from Linux or macOS. You build it yourself with `make`.
+
+> [!WARNING]
+> We haven't found any reports of it flashing v1.20. One owner [flashed v1.15 from a Mac](https://github.com/dossalab/fnirsi-fnb58-firmware-update-tool/pull/10) with a fix that isn't in the tool yet, and another had [an update that never finished](https://github.com/dossalab/fnirsi-fnb58-firmware-update-tool/issues/5). If you can use a Windows PC, the [upgrade guide](#-upgrade-guide) is the safer route.
+
+**[yeckel/OpenFNB58](https://github.com/yeckel/OpenFNB58)** by [Libor Tomsik](https://github.com/yeckel) is an open-source app for Linux, macOS and Windows. It shows live charts over USB or Bluetooth and exports to CSV and Excel. The Mac app isn't signed, so [macOS may block it](https://github.com/yeckel/OpenFNB58/issues/5) at first. It doesn't flash firmware, and its latest release (September 2026) is older than firmware v1.20.
+
+### Replacement firmware
+
+**[giedriuslt/fnb58-firmware](https://github.com/giedriuslt/fnb58-firmware)** by [giedriuslt](https://github.com/giedriuslt) is an open-source replacement firmware for the FNB58, written in Rust. Its features include a ripple scope, a PD sniffer and a scriptable USB console, and its [hardware notes](https://github.com/giedriuslt/fnb58-firmware/blob/master/Hardware.md) map out the tester's insides. It builds on several other projects, [credited here](https://github.com/giedriuslt/fnb58-firmware#credits).
 
 > [!CAUTION]
 > Its author warns that installing it **permanently erases FNIRSI's firmware, with no way back to stock**. The `.ufn` files in this archive won't restore it. The first install also means opening the case and shorting two pads. Read its [flashing instructions](https://github.com/giedriuslt/fnb58-firmware#flashing) first, and take questions about it to that project.
