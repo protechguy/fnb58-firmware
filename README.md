@@ -7,7 +7,7 @@
 
 [![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnb58/checksums.yml?branch=main&label=checksums&style=flat-square)](https://github.com/protechguy/nifty-fnb58/actions/workflows/checksums.yml)
 
-[3D demo](#-3d-demo) • [Buy This Now](#-buy-this-now) • [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
+[3D demo](#-3d-demo) • [Buy This Now](#-buy-this-now) • [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [Related projects](#-related-projects) • [About](#-about-this-archive)
 
 </div>
 
@@ -215,6 +215,13 @@ d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7  UsbMeter-softw
 <!-- sha256sums:end -->
 
 </details>
+
+## 🔗 Related projects
+
+**[giedriuslt/fnb58-firmware](https://github.com/giedriuslt/fnb58-firmware)** by [giedriuslt](https://github.com/giedriuslt) is an open-source replacement firmware for the FNB58, written in Rust. Its features include a ripple scope, a PD sniffer and a scriptable USB console, and its [hardware notes](https://github.com/giedriuslt/fnb58-firmware/blob/master/Hardware.md) map out the tester's insides. It's a separate project: all credit goes to its author and the projects [credited there](https://github.com/giedriuslt/fnb58-firmware#credits), and none of its files are copied here.
+
+> [!CAUTION]
+> Its author warns that installing it **permanently erases FNIRSI's firmware, with no way back to stock**. The `.ufn` files in this archive won't restore it. The first install also means opening the case and shorting two pads. Read its [flashing instructions](https://github.com/giedriuslt/fnb58-firmware#flashing) first, and take questions about it to that project.
 
 ## 📁 About this archive
 
