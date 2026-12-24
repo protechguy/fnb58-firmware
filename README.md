@@ -229,6 +229,17 @@ These are separate, unofficial projects. All credit goes to their authors, and n
 
 **[yeckel/OpenFNB58](https://github.com/yeckel/OpenFNB58)** by [Libor Tomsik](https://github.com/yeckel) is an open-source app for Linux, macOS and Windows. It shows live charts over USB or Bluetooth and exports to CSV and Excel. The Mac app isn't signed, so [macOS may block it](https://github.com/yeckel/OpenFNB58/issues/5) at first. It doesn't flash firmware, and its latest release (September 2026) is older than firmware v1.20.
 
+### Monitoring and logging
+
+These read measurements from the tester and don't flash firmware. We haven't tried them, or found any reports of them working with firmware v1.20.
+
+| Project | What it does | Good to know |
+|:--|:--|:--|
+| **[pgodlews/fnirsi-fnb58-web-monitor](https://github.com/pgodlews/fnirsi-fnb58-web-monitor)** by [pgodlews](https://github.com/pgodlews) | Live charts over Bluetooth in your browser, with CSV export. Nothing to install: [open the app](https://pgodlews.github.io/fnirsi-fnb58-web-monitor/) | Chrome or Edge only. Needs the Bluetooth model |
+| **[ZL1LAC/homeassistant-fnb58](https://github.com/ZL1LAC/homeassistant-fnb58)** by [ZL1LAC](https://github.com/ZL1LAC) | Adds voltage, current, power, energy and capacity to Home Assistant over Bluetooth | Needs the Bluetooth model, with its USB data connection unplugged |
+| **[baryluk/fnirsi-usb-power-data-logger](https://github.com/baryluk/fnirsi-usb-power-data-logger)** by [baryluk](https://github.com/baryluk) | A Python script that logs readings over USB to a plain text file | Made for Linux. Last updated in June 2024 |
+| **[didim99/usbmeter-utils](https://github.com/didim99/usbmeter-utils)** by [didim99](https://github.com/didim99) | Python scripts that convert FNIRSI's `.cfn` recordings to CSV | Based on files from FNIRSI's v0.0.6 PC software, so newer recordings may not convert |
+
 ### Replacement firmware
 
 **[giedriuslt/fnb58-firmware](https://github.com/giedriuslt/fnb58-firmware)** by [giedriuslt](https://github.com/giedriuslt) is an open-source replacement firmware for the FNB58, written in Rust. Its features include a ripple scope, a PD sniffer and a scriptable USB console, and its [hardware notes](https://github.com/giedriuslt/fnb58-firmware/blob/master/Hardware.md) map out the tester's insides. It builds on several other projects, [credited here](https://github.com/giedriuslt/fnb58-firmware#credits).
